@@ -4,7 +4,7 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
+<html lang="en-IN">
 
 <head>
 
@@ -12,7 +12,7 @@
 
 	<meta charset="utf-8" />
 
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 
 	<link rel="icon" type="image/png" href="images/favicon.png">
 
@@ -49,7 +49,453 @@
 
 	<meta name="twitter:image" content="https://omkarwatertankcleaning.in/images/omkar_cover1.png">
 
-	<link rel="stylesheet" href="assets/css/main.css" />
+	<meta name="theme-color" content="#0a2540" />
+
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" />
+	<link rel="stylesheet" href="assets/css/modern.css" />
+	<link rel="preload" as="image" href="images/web/team-900.webp" media="(min-width: 992px)" />
+	<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__omkarReady)document.documentElement.classList.remove('js');},3000);</script>
+
+	<style>
+	/* =========================================================
+	   Homepage-only styles (builds on assets/css/modern.css)
+	   ========================================================= */
+	.section { position: relative; padding: 76px 0; }
+	@media (min-width: 992px) { .section { padding: 100px 0; } }
+	.bg-white { background: #fff; }
+	.bg-tint { background: linear-gradient(180deg, #fff 0%, var(--sky-50) 100%); }
+	.section-head p { color: var(--ink-600); margin: 18px auto 0; max-width: 68ch; }
+	.section-head.left { text-align: left; margin-left: 0; }
+	.section-head.left h2::after { margin-left: 0; }
+	.next-wrap { text-align: center; margin-top: 44px; }
+	.next-link {
+	  display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px;
+	  font-family: var(--font-head); font-weight: 600; font-size: .86rem; letter-spacing: .04em;
+	  color: var(--primary); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+	  transition: transform .25s var(--ease), box-shadow .25s var(--ease), color .2s, background-color .2s;
+	}
+	.next-link .icon { width: 18px; height: 18px; animation: nudge 1.8s var(--ease) infinite; }
+	.next-link:hover { transform: translateY(-2px); box-shadow: var(--shadow); background: var(--primary); color: #fff; }
+	@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+	/* nav (homepage has more anchors) */
+	.nav a.is-active { color: var(--primary); }
+	.nav a.is-active::after { transform: scaleX(1); }
+	@media (max-width: 1199px) { .nav .nav-xl { display: none; } }
+
+	/* ---------- Hero ---------- */
+	.hero-home .hero-copy { max-width: 660px; }
+	.hero-home h1 { font-size: clamp(2.05rem, 5.4vw, 3.4rem); }
+	.hero-eyebrow {
+	  display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; margin-bottom: 22px; border-radius: 999px;
+	  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .88);
+	  font-size: .84rem; font-weight: 500;
+	}
+	.hero-eyebrow .live { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #34d399; margin-left: 4px; }
+	.hero-eyebrow .live::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #34d399; animation: pulse 2s ease-out infinite; }
+	.hero-home .hero-meta { margin: 26px 0 0; }
+	.hero-home .hero-waves svg { max-width: none; } /* allow the 200%-wide wave to loop seamlessly */
+	.hm-badge {
+	  position: absolute; left: -6%; top: 52%; z-index: 3; display: flex; align-items: center; gap: 12px;
+	  padding: 12px 18px 12px 12px; border-radius: 16px; background: rgba(255, 255, 255, .96); color: var(--ink-900);
+	  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .55); animation: floatY 6s -1.5s ease-in-out infinite; line-height: 1.3;
+	}
+	.hm-badge b { display: block; font-family: var(--font-head); font-size: .95rem; }
+	.hm-badge small { color: var(--muted); font-size: .76rem; }
+	.hm-badge .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--teal), var(--primary)); }
+	.hm-badge .ic .icon { width: 20px; height: 20px; }
+
+	/* ---------- Stats band ---------- */
+	.stats-section { position: relative; z-index: 3; margin-top: -84px; }
+	@media (min-width: 992px) { .stats-section { margin-top: -120px; } }
+	.stats-card {
+	  position: relative; overflow: hidden; display: grid; gap: 28px; padding: 30px 22px; border-radius: 28px;
+	  background: radial-gradient(600px 260px at 100% 0%, rgba(14, 154, 167, .09), transparent 60%), #fff;
+	  border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+	}
+	.stats-card::after {
+	  content: ""; position: absolute; left: 28px; right: 28px; top: 0; height: 4px; border-radius: 0 0 4px 4px;
+	  background: linear-gradient(90deg, var(--teal), var(--primary), var(--sand));
+	}
+	.stats-copy h2 { font-size: clamp(1.45rem, 3.4vw, 2rem); }
+	.stats-copy p, .stats-note { color: var(--ink-600); margin: 0; }
+	.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+	.stat {
+	  position: relative; overflow: hidden; padding: 20px 16px; border-radius: 18px;
+	  background: linear-gradient(150deg, var(--sky-50), #fff 80%); border: 1px solid #dbedf4;
+	  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+	}
+	.stat:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #bfe3ea; }
+	.stat-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #fff; color: var(--primary); box-shadow: var(--shadow-sm); }
+	.stat-ic .icon { width: 20px; height: 20px; }
+	.stat .counter {
+	  margin: 12px 0 2px; font-size: clamp(1.9rem, 4.4vw, 2.6rem); line-height: 1.05; font-variant-numeric: tabular-nums;
+	  background: linear-gradient(135deg, var(--navy-2), var(--primary) 55%, var(--teal)); -webkit-background-clip: text; background-clip: text; color: transparent;
+	}
+	.stat p { margin: 0; color: var(--muted); font-weight: 500; font-size: .9rem; line-height: 1.4; }
+	@media (min-width: 768px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+	@media (min-width: 992px) {
+	  .stats-card { grid-template-columns: .95fr 1.25fr; padding: 44px 48px; gap: 36px 48px; align-items: center; }
+	  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+	  .stats-note { grid-column: 1 / -1; padding-top: 24px; border-top: 1px dashed var(--line); }
+	}
+	@media (min-width: 1200px) {
+	  .stat-grid { grid-template-columns: repeat(4, 1fr); }
+	  .stat { padding: 20px 14px; }
+	  .stat .counter { font-size: 2.05rem; }
+	}
+
+	/* ---------- About ---------- */
+	.about-grid { display: grid; gap: 28px; }
+	.about-lead strong:first-child {
+	  display: block; margin-bottom: 8px; font-family: var(--font-head); font-size: clamp(1.25rem, 3vw, 1.55rem); line-height: 1.3;
+	  background: linear-gradient(90deg, var(--primary), var(--teal)); -webkit-background-clip: text; background-clip: text; color: transparent;
+	}
+	.about-copy p { color: var(--ink-600); }
+	.about-media { position: relative; margin: 0; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: var(--shadow-lg); }
+	.about-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+	.about-media:hover img { transform: scale(1.05); }
+	.about-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(11, 34, 57, .55)); }
+	.about-media figcaption { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; color: #fff; font-family: var(--font-head); font-weight: 600; font-size: .95rem; display: flex; align-items: center; gap: 8px; }
+	.about-media figcaption .icon { color: var(--teal-300); }
+	@media (min-width: 992px) { .about-grid { grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; } }
+
+	.team-title { margin: 56px 0 22px; text-align: center; font-size: clamp(1.35rem, 3vw, 1.75rem); }
+	.team-grid { display: grid; gap: 18px; }
+	@media (min-width: 900px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
+	.team-card {
+	  position: relative; overflow: hidden; padding: 28px 24px; border-radius: var(--radius); background: #fff;
+	  border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+	}
+	.team-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+	.team-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 76px; background: linear-gradient(135deg, var(--sky-50), var(--mint-50)); }
+	.avatar {
+	  position: relative; width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; margin-bottom: 18px;
+	  font-family: var(--font-head); font-weight: 700; font-size: 1.35rem; color: #fff;
+	  background: linear-gradient(135deg, var(--teal), var(--primary)); box-shadow: 0 14px 28px -12px rgba(11, 106, 168, .7);
+	  transition: transform .5s var(--ease-spring);
+	}
+	.team-card:hover .avatar { transform: rotate(-8deg) scale(1.06); }
+	.team-card h4 { margin: 0 0 4px; font-size: 1.15rem; }
+	.team-card .role { display: block; color: var(--primary); font-weight: 600; font-size: .92rem; line-height: 1.45; }
+	.team-card .degree { display: inline-block; margin: 10px 0 12px; padding: 3px 10px; border-radius: 999px; background: var(--sky-50); color: var(--ink-700); font-size: .8rem; font-weight: 600; }
+	.team-card p { margin: 0; color: var(--ink-600); font-size: .97rem; line-height: 1.7; }
+	.team-contact { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); display: grid; gap: 6px; font-size: .92rem; }
+	.team-contact a { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; word-break: break-all; }
+	.team-contact .icon { width: 17px; height: 17px; }
+	.about-foot { display: grid; gap: 22px; margin-top: 36px; align-items: center; }
+	.about-foot > p { color: var(--ink-600); margin: 0; }
+	@media (min-width: 992px) { .about-foot { grid-template-columns: 1fr 1fr; gap: 40px; } }
+	.biz-card {
+	  position: relative; overflow: hidden; padding: 28px 24px; border-radius: 22px; color: rgba(255, 255, 255, .86);
+	  background: linear-gradient(130deg, var(--navy), var(--navy-2) 50%, var(--primary)); background-size: 200% 200%;
+	  animation: gradientShift 14s ease-in-out infinite; box-shadow: var(--shadow-lg);
+	}
+	.biz-card::after { content: ""; position: absolute; right: -70px; top: -70px; width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 0 0 30px rgba(255, 255, 255, .03); }
+	.biz-card h3 { color: #fff; font-size: 1.2rem; }
+	.biz-card p { margin: 0; line-height: 2; font-size: .96rem; }
+	.biz-card strong { color: var(--teal-300); font-weight: 600; }
+	.biz-card a { color: #fff; border-bottom: 1px dashed rgba(255, 255, 255, .4); }
+	.biz-card a:hover { color: var(--teal-300); }
+
+	/* ---------- Spotlight cards (mouse-follow glow) ---------- */
+	.spot { --mx: 50%; --my: 0%; }
+	.spot::after {
+	  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s var(--ease);
+	  background: radial-gradient(320px circle at var(--mx) var(--my), rgba(14, 154, 167, .14), transparent 60%);
+	}
+	.spot:hover::after { opacity: 1; }
+
+	/* ---------- Services ---------- */
+	.svc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: svc; }
+	@media (min-width: 640px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+	@media (min-width: 1100px) { .svc-grid { grid-template-columns: repeat(4, 1fr); } }
+	.svc-card {
+	  position: relative; overflow: hidden; counter-increment: svc; padding: 30px 24px 28px; border-radius: 22px;
+	  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+	  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s;
+	}
+	.svc-card::before {
+	  content: counter(svc, decimal-leading-zero); position: absolute; right: 18px; top: 10px;
+	  font-family: var(--font-head); font-weight: 700; font-size: 3.2rem; line-height: 1; color: var(--sky-50); transition: color .4s;
+	}
+	.svc-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: #cfe5ee; }
+	.svc-card:hover::before { color: #dff1f6; }
+	.svc-ic {
+	  position: relative; z-index: 1; width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; margin-bottom: 22px;
+	  background: linear-gradient(145deg, var(--sky-50), var(--mint-50)); color: var(--primary); box-shadow: inset 0 0 0 1px rgba(14, 154, 167, .16);
+	  transition: transform .6s var(--ease-spring), background .35s, color .35s;
+	}
+	.svc-ic .icon { width: 28px; height: 28px; }
+	.svc-card:hover .svc-ic { transform: rotate(-10deg) scale(1.08); background: linear-gradient(135deg, var(--teal), var(--primary)); color: #fff; }
+	.svc-card h3 { position: relative; z-index: 1; font-size: 1.12rem; }
+	.svc-card p { position: relative; z-index: 1; margin: 0; color: var(--ink-600); font-size: .97rem; line-height: 1.7; }
+	.svc-card .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--teal), var(--primary)); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+	.svc-card:hover .bar { transform: scaleX(1); }
+
+	/* ---------- Why important ---------- */
+	.split { display: grid; gap: 32px; }
+	@media (min-width: 992px) { .split { grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: start; } }
+	.split-copy p { color: var(--ink-600); }
+	.split-aside { display: grid; gap: 18px; }
+	@media (min-width: 992px) { .split-aside { position: sticky; top: calc(var(--header-h) + 24px); } }
+	.callout {
+	  position: relative; padding: 26px 24px 24px; border-radius: 20px; background: #fff; border: 1px solid #cfe7ef; box-shadow: var(--shadow);
+	}
+	.callout::before { content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 4px; border-radius: 0 4px 4px 0; background: linear-gradient(var(--teal), var(--primary)); }
+	.callout h3 { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; }
+	.callout h3 .icon { color: var(--teal); }
+	.callout p { margin: 0; color: var(--ink-600); }
+	.photo-card { position: relative; margin: 0; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: var(--shadow); }
+	.photo-card img { width: 100%; height: 100%; object-fit: cover; }
+
+	/* ---------- Process ---------- */
+	.steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: step; }
+	.steps::before { content: ""; position: absolute; left: 45px; top: 30px; bottom: 30px; width: 2px; background: linear-gradient(var(--teal), var(--primary)); opacity: .3; }
+	.step {
+	  position: relative; z-index: 1; counter-increment: step; padding: 24px 22px 24px 88px; border-radius: var(--radius);
+	  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+	  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+	}
+	.step:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #cfe5ee; }
+	.step::before {
+	  content: counter(step, decimal-leading-zero); position: absolute; right: 18px; top: 12px;
+	  font-family: var(--font-head); font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--sky-50);
+	}
+	.step-ic {
+	  position: absolute; left: 21px; top: 22px; width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center;
+	  background: linear-gradient(135deg, var(--teal), var(--primary)); color: #fff; box-shadow: 0 12px 24px -10px rgba(11, 106, 168, .75);
+	  transition: transform .6s var(--ease-spring);
+	}
+	.step-ic .icon { width: 24px; height: 24px; }
+	.step:hover .step-ic { transform: rotate(-10deg) scale(1.08); }
+	.step h3 { position: relative; font-size: 1.1rem; padding-right: 44px; }
+	.step p { margin: 0; color: var(--ink-600); font-size: .97rem; line-height: 1.7; }
+	@media (min-width: 900px) {
+	  .steps { grid-template-columns: repeat(3, 1fr); gap: 26px; }
+	  .steps::before { display: none; }
+	  .step { padding: 28px 26px; }
+	  .step-ic { position: relative; left: auto; top: auto; margin-bottom: 20px; }
+	  .step:not(:nth-child(3n))::after {
+	    content: ""; position: absolute; top: 52px; left: calc(100% + 1px); width: 24px; height: 2px;
+	    background: repeating-linear-gradient(90deg, var(--teal) 0 6px, transparent 6px 10px); background-size: 20px 2px;
+	    animation: flow 1.2s linear infinite;
+	  }
+	}
+	@keyframes flow { to { background-position: 20px 0; } }
+
+	/* ---------- Before / After ---------- */
+	.ba-grid { display: grid; gap: 22px; }
+	@media (min-width: 768px) { .ba-grid { grid-template-columns: repeat(2, 1fr); } }
+	@media (min-width: 1100px) { .ba-grid { grid-template-columns: repeat(3, 1fr); } }
+	.ba-grid .ba { margin: 0; aspect-ratio: 16 / 10; }
+	.ba h3.ba-tag { margin: 0; line-height: 1.5; color: #fff; font-size: .72rem; }
+	.ba-hint { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 22px 0 0; color: var(--muted); font-size: .88rem; }
+	.ba-hint .icon { width: 18px; height: 18px; color: var(--teal); }
+
+	/* ---------- Dark section ---------- */
+	.dark-section {
+	  position: relative; overflow: hidden; color: rgba(255, 255, 255, .85);
+	  background:
+	    radial-gradient(900px 420px at 90% 0%, rgba(14, 154, 167, .32), transparent 60%),
+	    radial-gradient(700px 380px at 0% 100%, rgba(11, 106, 168, .4), transparent 60%),
+	    linear-gradient(160deg, #0a2036 0%, var(--navy-2) 60%, #0b4b7a 100%);
+	}
+	.dark-section::before {
+	  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .08;
+	  background-image: linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px);
+	  background-size: 46px 46px; mask-image: radial-gradient(ellipse at 50% 40%, #000 10%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 10%, transparent 70%);
+	}
+	.dark-section .container { position: relative; z-index: 1; }
+	.dark-section .section-head h2, .dark-section h3 { color: #fff; }
+	.dark-section .section-head p { color: rgba(255, 255, 255, .8); }
+	.dark-section .eyebrow { background: rgba(255, 255, 255, .08); color: var(--teal-300); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+	.wave-top, .wave-bottom { position: absolute; left: 0; right: 0; height: 56px; z-index: 1; pointer-events: none; }
+	.wave-top { top: -1px; } .wave-bottom { bottom: -1px; transform: scaleY(-1); }
+	.wave-top svg, .wave-bottom svg { width: 100%; height: 100%; }
+	.dark-section.has-waves { padding-top: 116px; padding-bottom: 116px; }
+	@media (min-width: 992px) { .dark-section.has-waves { padding-top: 140px; padding-bottom: 140px; } }
+
+	.feat-grid { display: grid; gap: 18px; }
+	@media (min-width: 640px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
+	@media (min-width: 992px) { .feat-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+	.feat {
+	  position: relative; overflow: hidden; padding: 28px 24px; border-radius: var(--radius);
+	  background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); backdrop-filter: blur(6px);
+	  transition: transform .4s var(--ease), border-color .4s, background-color .4s;
+	}
+	.feat.spot::after { background: radial-gradient(320px circle at var(--mx) var(--my), rgba(127, 219, 226, .16), transparent 60%); }
+	.feat:hover { transform: translateY(-6px); border-color: rgba(127, 219, 226, .45); background: rgba(255, 255, 255, .08); }
+	.feat-ic {
+	  width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 18px; color: var(--teal-300);
+	  background: linear-gradient(135deg, rgba(14, 154, 167, .35), rgba(11, 106, 168, .35)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+	  transition: transform .6s var(--ease-spring);
+	}
+	.feat-ic .icon { width: 26px; height: 26px; }
+	.feat:hover .feat-ic { transform: rotate(-10deg) scale(1.1); }
+	.feat h3 { font-size: 1.12rem; }
+	.feat p { margin: 0; color: rgba(255, 255, 255, .74); font-size: .97rem; line-height: 1.7; }
+
+	/* ---------- Pricing ---------- */
+	.price-grid { display: grid; gap: 30px; align-items: center; }
+	@media (min-width: 992px) { .price-grid { grid-template-columns: .9fr 1.1fr; gap: 56px; } }
+	.price-copy p { color: var(--ink-600); }
+	.price-copy .note { display: flex; gap: 12px; padding: 16px 18px; border-radius: 16px; background: #fff; border: 1px solid var(--line); font-size: .95rem; }
+	.price-copy .note .icon { color: var(--sand); margin-top: 4px; }
+	.price-copy .actions { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
+	.price-card { position: relative; border-radius: 24px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-lg); overflow: hidden; }
+	.price-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--teal), var(--primary), var(--sand), var(--teal)); background-size: 200% 100%; animation: barSlide 6s linear infinite; }
+	.price-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+	.price-table th {
+	  padding: 22px 22px 16px; text-align: left; font-family: var(--font-head); font-size: .78rem; font-weight: 600;
+	  letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line);
+	}
+	.price-table td { padding: 17px 22px; border-bottom: 1px solid var(--line); color: var(--ink-700); transition: background-color .25s, padding .25s var(--ease); }
+	.price-table th:last-child, .price-table td:last-child { text-align: right; }
+	.price-table td:first-child { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+	.price-table td:first-child::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--primary)); box-shadow: 0 0 0 4px var(--sky-50); }
+	.price-table td:last-child { font-family: var(--font-head); font-weight: 600; color: var(--primary); white-space: nowrap; }
+	.price-table tbody tr:hover td { background: var(--sky-50); }
+	.price-table tbody tr:hover td:first-child { padding-left: 28px; }
+	.price-table tbody tr:last-child { background: linear-gradient(90deg, var(--mint-50), #fff); }
+	.price-table tbody tr:last-child td { border-bottom: 0; }
+	.price-table tbody tr:last-child td:last-child { color: var(--green-600); }
+	@media (max-width: 480px) { .price-table th, .price-table td { padding-left: 14px; padding-right: 14px; } .price-table td { font-size: .92rem; } .price-table td:last-child { white-space: normal; } }
+
+	/* ---------- Gallery ---------- */
+	.gallery { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+	.gallery a { position: relative; display: block; overflow: hidden; border-radius: 16px; aspect-ratio: 4 / 3; background: var(--sky-50); box-shadow: var(--shadow-sm); }
+	.gallery a:first-child, .gallery a:last-child { grid-column: span 2; aspect-ratio: 16 / 9; }
+	.gallery picture, .gallery img { display: block; width: 100%; height: 100%; }
+	.gallery img { object-fit: cover; transition: transform 1s var(--ease), filter .6s; }
+	.gallery a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(11, 34, 57, .78)); opacity: 0; transition: opacity .4s var(--ease); }
+	.gallery .g-cap {
+	  position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+	  color: #fff; font-size: .86rem; font-weight: 500; line-height: 1.35; opacity: 0; transform: translateY(10px); transition: opacity .4s var(--ease), transform .4s var(--ease);
+	}
+	.gallery .g-cap .icon { flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: rgba(255, 255, 255, .2); backdrop-filter: blur(6px); }
+	.gallery a:hover img, .gallery a:focus-visible img { transform: scale(1.08); }
+	.gallery a:hover::after, .gallery a:focus-visible::after, .gallery a:hover .g-cap, .gallery a:focus-visible .g-cap { opacity: 1; transform: none; }
+	@media (hover: none) { .gallery a::after { opacity: .7; } .gallery .g-cap { opacity: 1; transform: none; } }
+	@media (min-width: 900px) {
+	  .gallery { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+	  .gallery a:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+	  .gallery a:last-child { grid-column: auto; aspect-ratio: 4 / 3; }
+	}
+
+	/* Lightbox */
+	.lightbox { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 64px 16px; background: rgba(6, 20, 34, .92); backdrop-filter: blur(8px); opacity: 0; transition: opacity .3s var(--ease); }
+	.lightbox.is-open { opacity: 1; }
+	.lightbox[hidden] { display: none; }
+	.lightbox figure { margin: 0; max-width: min(1100px, 100%); transform: scale(.94); transition: transform .4s var(--ease); }
+	.lightbox.is-open figure { transform: none; }
+	.lightbox img { max-height: 78vh; width: auto; margin: 0 auto; border-radius: 14px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+	.lightbox figcaption { margin-top: 14px; text-align: center; color: rgba(255, 255, 255, .85); font-size: .92rem; }
+	.lb-btn { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background-color .2s, transform .2s var(--ease); }
+	.lb-btn:hover { background: rgba(255, 255, 255, .2); transform: scale(1.06); }
+	.lb-close { top: 14px; right: 14px; }
+	.lb-prev { left: 14px; top: 50%; margin-top: -24px; }
+	.lb-prev .icon { transform: rotate(180deg); }
+	.lb-next { right: 14px; top: 50%; margin-top: -24px; }
+	@media (max-width: 640px) { .lb-prev, .lb-next { top: auto; bottom: 14px; margin: 0; } .lb-prev { left: calc(50% - 60px); } .lb-next { right: calc(50% - 60px); } }
+
+	/* ---------- Videos ---------- */
+	.reels { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); max-width: 1080px; margin: 0 auto; }
+	@media (min-width: 992px) { .reels { grid-template-columns: repeat(4, 1fr); gap: 22px; } }
+	.reel { position: relative; transition: transform .4s var(--ease); }
+	.reel:hover { transform: translateY(-6px); }
+	.reel-frame { position: relative; border-radius: 20px; padding: 5px; background: linear-gradient(150deg, rgba(127, 219, 226, .55), rgba(255, 255, 255, .08) 45%, rgba(14, 154, 167, .5)); box-shadow: 0 26px 50px -24px rgba(0, 0, 0, .7); }
+	.reel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; background: #061626; }
+	.reel h3 { margin: 14px 4px 0; font-size: .98rem; line-height: 1.4; text-align: center; }
+
+	/* ---------- Reviews ---------- */
+	.review-card {
+	  position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 26px; padding: 40px 24px; border-radius: 28px; text-align: center;
+	  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+	}
+	.review-card::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(500px 220px at 50% 0%, rgba(242, 181, 68, .14), transparent 70%), radial-gradient(500px 240px at 50% 100%, rgba(14, 154, 167, .1), transparent 70%); }
+	.review-card h2 { font-size: clamp(1.55rem, 4vw, 2.3rem); max-width: 760px; margin: 0 auto; }
+	.review-card p { max-width: 720px; margin: 0 auto; color: var(--ink-600); }
+	.stars { display: flex; justify-content: center; gap: 6px; }
+	.stars .icon { width: 30px; height: 30px; color: var(--sand); fill: var(--sand); stroke-width: 1.5; animation: starPop .6s var(--ease-spring) both; }
+	.reveal.is-visible .stars .icon:nth-child(2) { animation-delay: .08s; } .reveal.is-visible .stars .icon:nth-child(3) { animation-delay: .16s; }
+	.reveal.is-visible .stars .icon:nth-child(4) { animation-delay: .24s; } .reveal.is-visible .stars .icon:nth-child(5) { animation-delay: .32s; }
+	.js .reveal:not(.is-visible) .stars .icon { animation: none; opacity: 0; }
+	@keyframes starPop { from { opacity: 0; transform: scale(.3) rotate(-30deg); } to { opacity: 1; transform: none; } }
+	.review-card .actions { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+	@media (min-width: 768px) { .review-card { padding: 56px 48px; } }
+
+	/* ---------- FAQ (homepage keeps two-column layout on large screens) ---------- */
+	.faq-section .faq-list { max-width: 900px; }
+
+	/* ---------- Areas & cities ---------- */
+	.areas-grid { display: grid; gap: 20px; }
+	@media (min-width: 900px) { .areas-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
+	.area-panel {
+	  position: relative; overflow: hidden; padding: 30px 24px; border-radius: 22px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+	  transition: box-shadow .35s var(--ease), transform .35s var(--ease);
+	}
+	.area-panel:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+	.area-panel .ap-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-family: var(--font-head); font-weight: 600; color: var(--ink-900); font-size: 1.05rem; }
+	.area-panel .ap-head span { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(145deg, var(--sky-50), var(--mint-50)); color: var(--primary); }
+	.area-panel p { color: var(--ink-600); }
+	.chips { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+	.chips a, .chips span {
+	  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; font-size: .86rem; font-weight: 500;
+	  background: var(--bg); border: 1px solid var(--line); color: var(--ink-700);
+	  transition: background-color .25s, color .25s, border-color .25s, transform .25s var(--ease);
+	}
+	.chips a .icon { width: 14px; height: 14px; color: var(--teal); transition: transform .25s var(--ease), color .25s; }
+	.chips a:hover { background: var(--primary); border-color: var(--primary); color: #fff; transform: translateY(-2px); }
+	.chips a:hover .icon { color: #fff; transform: translateX(2px); }
+
+	.city-grid { display: grid; gap: 18px; max-width: 1000px; margin: 0 auto; }
+	@media (min-width: 768px) { .city-grid { grid-template-columns: 1fr 1fr; gap: 22px; } }
+	.city-card {
+	  position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+	  min-height: 168px; padding: 28px 26px; border-radius: 22px; color: #fff;
+	  background: linear-gradient(130deg, var(--navy), var(--navy-2) 45%, var(--primary) 85%); background-size: 200% 200%;
+	  box-shadow: var(--shadow); transition: transform .4s var(--ease), box-shadow .4s var(--ease), background-position .8s var(--ease);
+	}
+	.city-card + .city-card, .city-card.alt { background-image: linear-gradient(130deg, var(--navy), #0d4a63 45%, var(--teal) 95%); }
+	.city-card::before { content: ""; position: absolute; z-index: -1; right: -60px; bottom: -60px; width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 0 0 28px rgba(255, 255, 255, .04), 0 0 0 56px rgba(255, 255, 255, .025); transition: transform .8s var(--ease); }
+	.city-card:hover { color: #fff; transform: translateY(-6px); box-shadow: var(--shadow-lg); background-position: 100% 50%; }
+	.city-card:hover::before { transform: scale(1.2); }
+	.city-card h3 { display: flex; align-items: center; gap: 10px; margin: 0; color: #fff; font-size: clamp(1.2rem, 2.6vw, 1.5rem); }
+	.city-card h3 .icon { color: var(--teal-300); width: 26px; height: 26px; }
+	.city-card p { margin: 8px 0 0; color: rgba(255, 255, 255, .8); font-size: .96rem; }
+	.city-card .go { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); transition: background-color .3s, transform .4s var(--ease-spring); }
+	.city-card:hover .go { background: #fff; color: var(--primary); transform: translateX(4px) rotate(-8deg); }
+
+	/* ---------- Branch maps ---------- */
+	.map-grid { display: grid; gap: 22px; }
+	@media (min-width: 992px) { .map-grid { grid-template-columns: 1fr 1fr; } }
+	.map-card { overflow: hidden; border-radius: 22px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+	.map-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+	.map-card .mc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 22px; }
+	.map-card h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.12rem; }
+	.map-card h3 .icon { color: var(--teal); }
+	.map-card .mc-link { display: inline-flex; align-items: center; gap: 6px; font-size: .86rem; font-weight: 600; white-space: nowrap; }
+	.map-card .mc-link .icon { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+	.map-card .mc-link:hover .icon { transform: translateX(3px); }
+	.map-card iframe { display: block; width: 100%; height: 340px; border: 0; background: var(--sky-50); }
+
+	/* ---------- Contact & footer ---------- */
+	.contact .section-title { font-size: clamp(1.7rem, 4.5vw, 2.5rem); }
+	.home-footer { padding: 56px 0 30px; }
+	.foot-grid { display: grid; gap: 28px; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+	@media (min-width: 900px) { .foot-grid { grid-template-columns: 1.1fr 1fr 1fr; gap: 40px; } }
+	.foot-brand .brand { color: #fff; }
+	.foot-brand .brand-text small { color: rgba(255, 255, 255, .6); }
+	.foot-brand p { margin: 16px 0 0; }
+	.foot-brand p a { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-head); font-weight: 600; }
+	.foot-col h3 { display: flex; align-items: center; gap: 8px; color: #fff; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
+	.foot-col h3 .icon { color: var(--teal-300); width: 18px; height: 18px; }
+	.foot-col address { font-style: normal; line-height: 1.75; }
+	.home-footer .copyright { padding-top: 24px; }
+	</style>
 
 
 	<!-- Google tag (gtag.js) -->
@@ -583,92 +1029,294 @@
 </head>
 
 
-<body class="is-preload">
+<body class="no-js">
 
-	<!-- Header -->
-	<!-- Header -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.7s-6.5 7.2-6.5 11.8a6.5 6.5 0 0 0 13 0C18.5 9.9 12 2.7 12 2.7z"/></symbol>
+  <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 7c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M2 12c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M2 17c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-tank" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6V3h8v3M3 11h18"/><path d="M7 16c1.7 1 3.3 1 5 0s3.3-1 5 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-spray" viewBox="0 0 24 24"><path d="M7 10h7v11H7z"/><path d="M9 10V7h3v3M12 7h3l2-2M17 9h.01M20 7h.01M20 11h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol>
+  <symbol id="i-cogs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6.2 6.2l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8.4 19.3L3.5 20.5z"/><path d="M9 8.2c-.3 2.9 3.6 6.8 6.6 6.6l.9-1.6-2-1-1 .9c-1.2-.5-2.3-1.6-2.8-2.8l.9-1-1-2L9 8.2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3.5h2V21h3.5v-8.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15V3z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a5 5 0 0 0 0-10"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+</svg>
 
-	<section id="header">
+	<a class="sr-only skip-link" href="#one">Skip to content</a>
+	<div class="read-progress" aria-hidden="true"></div>
 
+	<!-- ================= Site header ================= -->
+	<header class="site-header" id="top">
+		<div class="container">
+			<a href="#header" class="brand" aria-label="Omkar Water Tank Cleaning Services – Home">
+				<img class="brand-logo" src="images/web/logo-160.webp" width="48" height="48" alt="">
+				<span class="brand-text"><strong>Omkar</strong><small>Water Tank Cleaning</small></span>
+			</a>
 
-		<header class="major">
+			<nav class="nav" aria-label="Main">
+				<ul>
+					<li><a href="#one">About</a></li>
+					<li><a href="#two">Services</a></li>
+					<li class="nav-xl"><a href="#process">Process</a></li>
+					<li><a href="#pricing">Pricing</a></li>
+					<li class="nav-xl"><a href="#gallery">Gallery</a></li>
+					<li><a href="#four">FAQ</a></li>
+					<li><a href="#contact-form-section">Contact</a></li>
+				</ul>
+			</nav>
 
-			<h1>Water Tank Cleaning Services in Chhatrapati Sambhajinagar & Pune</h1>
+			<div class="header-actions">
+				<a href="tel:+918149985698" class="btn btn-primary btn-call-desktop"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> CALL NOW</a>
+				<button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+			</div>
+		</div>
+	</header>
 
-			<p>
-				Professional water tank cleaning services in Chhatrapati Sambhajinagar and Pune,
-				including overhead, underground, society, residential and commercial water tank cleaning.
-			</p>
+	<div class="mobile-menu" id="mobile-menu" hidden>
+		<ul>
+			<li><a href="#one">About <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+			<li><a href="#two">Services <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+			<li><a href="#process">Process <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+			<li><a href="#pricing">Pricing <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+			<li><a href="#gallery">Gallery <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+			<li><a href="#four">FAQ <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+			<li><a href="water-tank-cleaning-pune.html">Pune &amp; Pimpri-Chinchwad <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+			<li><a href="water-tank-cleaning-chhatrapati-sambhajinagar.html">Chhatrapati Sambhajinagar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+			<li><a href="#contact-form-section">Contact <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+		</ul>
+		<a href="tel:+918149985698" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> CALL NOW</a>
+		<a href="https://wa.me/918149985698" class="btn btn-green" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> WHATSAPP</a>
+	</div>
 
-			<ul class="actions special">
-				<li>
-					<a href="#contact-form-section" class="button primary scrolly">
-						BOOK NOW
-					</a>
-				</li>
-			</ul>
+	<!-- ================= Hero (Header) ================= -->
+	<section id="header" class="hero hero-home">
+		<div class="bubbles" aria-hidden="true"></div>
 
-		</header>
+		<div class="container">
+			<header class="hero-copy hero-anim">
 
+				<span class="hero-eyebrow"><span class="live" aria-hidden="true"></span> Open 24 Hours &middot; Pune &amp; Chhatrapati Sambhajinagar</span>
 
+				<h1>Water Tank Cleaning Services in <span class="accent">Chhatrapati Sambhajinagar &amp; Pune</span></h1>
+
+				<p class="hero-lead">
+					Professional water tank cleaning services in Chhatrapati Sambhajinagar and Pune,
+					including overhead, underground, society, residential and commercial water tank cleaning.
+				</p>
+
+				<ul class="hero-cta">
+					<li>
+						<a href="#contact-form-section" class="btn btn-primary">
+							BOOK NOW <svg class="icon i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+						</a>
+					</li>
+					<li>
+						<a href="tel:+918149985698" class="btn btn-ghost"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> CALL NOW</a>
+					</li>
+				</ul>
+
+				<div class="hero-meta">
+					<span><svg class="icon" aria-hidden="true"><use href="#i-tank"/></svg> Overhead &amp; Underground Tanks</span>
+					<span><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Cleaning &amp; Sanitization</span>
+					<span><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg> Residential &amp; Commercial</span>
+				</div>
+
+			</header>
+
+			<div class="hero-media">
+				<div class="tilt" data-tilt>
+					<span class="hm-ring" aria-hidden="true"></span>
+					<figure class="hm-main"><img src="images/web/team-900.webp" srcset="images/web/team-520.webp 520w, images/web/team-900.webp 900w" sizes="(min-width: 992px) 420px, 0px" width="900" height="675" alt="Omkar Water Tank Cleaning Services team at a customer site" fetchpriority="high" decoding="async"></figure>
+					<figure class="hm-sub"><img src="images/web/after-1000.webp" srcset="images/web/after-600.webp 600w, images/web/after-1000.webp 1000w" sizes="(min-width: 992px) 250px, 0px" width="1000" height="562" alt="Clean water tank after professional cleaning" loading="lazy" decoding="async"></figure>
+					<div class="hm-badge" aria-hidden="true">
+						<span class="ic"><svg class="icon"><use href="#i-clock"/></svg></span>
+						<span><b>Open 24 Hours</b><small>Pune &amp; Sambhajinagar</small></span>
+					</div>
+					<span class="hm-chip c1" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></span>
+					<span class="hm-chip c2" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+				</div>
+			</div>
+		</div>
+
+		<a href="#why-omkar" class="scroll-cue" aria-label="Scroll to content"></a>
+
+		<div class="hero-waves" aria-hidden="true">
+			<svg class="w1" viewBox="0 0 2880 110" preserveAspectRatio="none"><path fill="currentColor" d="M0 60C240 20 480 20 720 60S1200 100 1440 60 1920 20 2160 60 2640 100 2880 60V184H0z"/></svg>
+			<svg class="w2" viewBox="0 0 2880 110" preserveAspectRatio="none"><path fill="currentColor" transform="translate(0 12)" d="M0 60C240 20 480 20 720 60S1200 100 1440 60 1920 20 2160 60 2640 100 2880 60V184H0z"/></svg>
+			<svg class="w3" viewBox="0 0 2880 110" preserveAspectRatio="none"><path fill="currentColor" transform="translate(0 26)" d="M0 60C240 20 480 20 720 60S1200 100 1440 60 1920 20 2160 60 2640 100 2880 60V184H0z"/></svg>
+		</div>
 	</section>
 
 
-	<!-- One -->
-	<section id="one" class="main special">
+	<!-- ================= Why Customers Trust Us (counters) ================= -->
+	<section class="stats-section" id="why-omkar">
 		<div class="container">
-			<div class="content">
+			<div class="stats-card reveal">
 
-				<header class="major">
-					<h2>About Omkar Water Tank Cleaning Services</h2>
-				</header>
+				<div class="stats-copy">
+					<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Trusted Service</span>
+					<h2>Why Choose Omkar Water Tank Cleaning Services?</h2>
+					<p>
+						Customers choose Omkar Water Tank Cleaning Services for systematic
+						water tank cleaning, clear communication, reliable service, and
+						professional cleaning methods. We serve residential, apartment,
+						housing society, commercial, and industrial properties in Pune and
+						Chhatrapati Sambhajinagar.
+					</p>
+				</div>
 
-				<p>
-					<strong>Clean Water Starts With a Clean Tank.</strong><br>
-					Omkar Water Tank Cleaning Services provides professional water tank cleaning
-					services in Pune and Chhatrapati Sambhajinagar, Maharashtra. We clean
-					overhead, underground, RCC, Sintex, plastic, and cement water tanks for
-					residential, apartment, society, commercial, educational, healthcare,
-					hospitality, and industrial properties.
+				<div class="stat-grid">
+					<div class="stat reveal" style="--d:.05s">
+						<span class="stat-ic"><svg class="icon" aria-hidden="true"><use href="#i-tank"/></svg></span>
+						<h2 class="counter" data-target="5000">5000</h2>
+						<p>Tanks Cleaned</p>
+					</div>
+					<div class="stat reveal" style="--d:.12s">
+						<span class="stat-ic"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+						<h2 class="counter" data-target="12">12</h2>
+						<p>Years of Experience</p>
+					</div>
+					<div class="stat reveal" style="--d:.19s">
+						<span class="stat-ic"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+						<h2 class="counter" data-target="2">2</h2>
+						<p>Service Locations</p>
+					</div>
+					<div class="stat reveal" style="--d:.26s">
+						<span class="stat-ic"><svg class="icon" aria-hidden="true"><use href="#i-smile"/></svg></span>
+						<h2 class="counter" data-target="2000">2000</h2>
+						<p>Happy Customers</p>
+					</div>
+				</div>
+
+				<p class="stats-note">
+					Our service approach is based on proper tank inspection, removal
+					of accumulated sludge and deposits, thorough cleaning, and
+					disinfection or sanitization when required. The exact cleaning
+					method depends on the tank type, size, condition, accessibility,
+					and site requirements.
 				</p>
 
-				<p>
-					Our water tank cleaning process focuses on removing sludge, dirt, sediment,
-					and other accumulated impurities from the tank, followed by thorough cleaning
-					and sanitization where required. We use appropriate equipment and systematic
-					cleaning methods to provide a hygienic and reliable tank-cleaning service.
-				</p>
+			</div>
+		</div>
+	</section>
 
-				<h3>Our Leadership Team</h3>
 
-				<p>
-					<strong>Omkar Keshav More</strong><br>
-					<strong>Owner &amp; Field Operations Head</strong><br>
-					Bachelor of Computer Science<br>
-					Oversees day-to-day field operations, quality inspections, customer service,
-					and on-site service delivery.<br><br>
+	<!-- ================= One: About ================= -->
+	<section id="one" class="section">
+		<div class="container">
 
-					📞 <a href="tel:+918149985698">+91 81499 85698</a><br>
-					✉️ <a href="mailto:Omkar050799@gmail.com">Omkar050799@gmail.com</a>
-				</p>
+			<div class="about-grid">
+				<div class="about-copy reveal">
+					<header class="section-head left">
+						<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg> About Us</span>
+						<h2>About Omkar Water Tank Cleaning Services</h2>
+					</header>
 
-				<p>
-					<strong>Akash Keshav More</strong><br>
-					<strong>Founder &amp; Business Development Head</strong><br>
-					Master of Computer Science<br>
-					Responsible for business strategy, digital operations, customer experience,
-					technology, and overall business growth.
-				</p>
+					<p class="about-lead">
+						<strong>Clean Water Starts With a Clean Tank.</strong>
+						Omkar Water Tank Cleaning Services provides professional water tank cleaning
+						services in Pune and Chhatrapati Sambhajinagar, Maharashtra. We clean
+						overhead, underground, RCC, Sintex, plastic, and cement water tanks for
+						residential, apartment, society, commercial, educational, healthcare,
+						hospitality, and industrial properties.
+					</p>
 
-				<p>
-					<strong>Keshav Laxman More</strong><br>
-					<strong>Business Management &amp; Operations</strong><br>
-					MBA (Business Management)<br>
-					Manages business planning, operational processes, service coordination,
-					and administrative management.
-				</p>
+					<p>
+						Our water tank cleaning process focuses on removing sludge, dirt, sediment,
+						and other accumulated impurities from the tank, followed by thorough cleaning
+						and sanitization where required. We use appropriate equipment and systematic
+						cleaning methods to provide a hygienic and reliable tank-cleaning service.
+					</p>
+				</div>
 
-				<p>
+				<figure class="about-media reveal" style="--d:.12s">
+					<picture>
+						<source type="image/webp" srcset="images/web/underground-tank-600.webp 600w, images/web/underground-tank-1000.webp 1000w" sizes="(min-width: 992px) 480px, 100vw">
+						<img src="images/underground-tank-1.png" width="1448" height="1086" alt="Technician cleaning the inside of an underground water tank" loading="lazy" decoding="async">
+					</picture>
+					<figcaption><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Systematic cleaning &amp; sanitization</figcaption>
+				</figure>
+			</div>
+
+			<h3 class="team-title reveal">Our Leadership Team</h3>
+
+			<div class="team-grid">
+
+				<article class="team-card spot reveal">
+					<span class="avatar" aria-hidden="true">OM</span>
+					<h4>Omkar Keshav More</h4>
+					<strong class="role">Owner &amp; Field Operations Head</strong>
+					<span class="degree">Bachelor of Computer Science</span>
+					<p>
+						Oversees day-to-day field operations, quality inspections, customer service,
+						and on-site service delivery.
+					</p>
+					<div class="team-contact">
+						<a href="tel:+918149985698"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> +91 81499 85698</a>
+						<a href="mailto:Omkar050799@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Omkar050799@gmail.com</a>
+					</div>
+				</article>
+
+				<article class="team-card spot reveal" style="--d:.1s">
+					<span class="avatar" aria-hidden="true">AM</span>
+					<h4>Akash Keshav More</h4>
+					<strong class="role">Founder &amp; Business Development Head</strong>
+					<span class="degree">Master of Computer Science</span>
+					<p>
+						Responsible for business strategy, digital operations, customer experience,
+						technology, and overall business growth.
+					</p>
+				</article>
+
+				<article class="team-card spot reveal" style="--d:.2s">
+					<span class="avatar" aria-hidden="true">KM</span>
+					<h4>Keshav Laxman More</h4>
+					<strong class="role">Business Management &amp; Operations</strong>
+					<span class="degree">MBA (Business Management)</span>
+					<p>
+						Manages business planning, operational processes, service coordination,
+						and administrative management.
+					</p>
+				</article>
+
+			</div>
+
+			<div class="about-foot">
+				<p class="reveal">
 					We provide water tank cleaning services for homeowners, apartment societies,
 					commercial buildings, hospitals, hotels, schools, restaurants, warehouses,
 					factories, and other properties in our service areas. Our focus is on
@@ -676,7 +1324,7 @@
 					and customer satisfaction.
 				</p>
 
-				<div class="box">
+				<div class="biz-card box reveal" style="--d:.1s">
 					<h3>Business Contact Information</h3>
 
 					<p>
@@ -698,22 +1346,20 @@
 						</a>
 					</p>
 				</div>
-
 			</div>
 
-			<a href="#two" class="goto-next scrolly">Next</a>
+			<div class="next-wrap"><a href="#two" class="next-link goto-next">Next <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
 		</div>
 	</section>
 
-	<!-- Two -->
-	<section id="two" class="main special">
+
+	<!-- ================= Two: Services ================= -->
+	<section id="two" class="section bg-white">
 		<div class="container">
-			<div class="content">
 
-				<header class="major">
-					<h2>Water Tank Cleaning Services in Pune &amp; Chhatrapati Sambhajinagar</h2>
-				</header>
-
+			<header class="section-head reveal">
+				<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Our Services</span>
+				<h2>Water Tank Cleaning Services in Pune &amp; Chhatrapati Sambhajinagar</h2>
 				<p>
 					Omkar Water Tank Cleaning Services provides professional water tank
 					cleaning and sanitization for residential, apartment, society,
@@ -722,508 +1368,276 @@
 					including overhead and underground tanks, using a systematic
 					cleaning process suited to the tank condition and requirements.
 				</p>
+			</header>
 
-				<ul class="icons-grid">
+			<ul class="svc-grid">
 
-					<li>
-						<span class="icon solid major fa-tint"></span>
-						<h3>Overhead Water Tank Cleaning</h3>
-						<p>
-							Professional cleaning of rooftop and overhead water tanks
-							to remove accumulated dirt, sludge, sediment, and other
-							deposits from the tank.
-						</p>
-					</li>
+				<li class="svc-card spot reveal">
+					<span class="svc-ic"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></span>
+					<h3>Overhead Water Tank Cleaning</h3>
+					<p>
+						Professional cleaning of rooftop and overhead water tanks
+						to remove accumulated dirt, sludge, sediment, and other
+						deposits from the tank.
+					</p>
+					<span class="bar" aria-hidden="true"></span>
+				</li>
 
-					<li>
-						<span class="icon solid major fa-water"></span>
-						<h3>Underground Water Tank Cleaning</h3>
-						<p>
-							Thorough cleaning of underground water storage tanks,
-							including removal of settled sludge, dirt, and accumulated
-							deposits from the tank interior.
-						</p>
-					</li>
+				<li class="svc-card spot reveal" style="--d:.08s">
+					<span class="svc-ic"><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg></span>
+					<h3>Underground Water Tank Cleaning</h3>
+					<p>
+						Thorough cleaning of underground water storage tanks,
+						including removal of settled sludge, dirt, and accumulated
+						deposits from the tank interior.
+					</p>
+					<span class="bar" aria-hidden="true"></span>
+				</li>
 
-					<li>
-						<span class="icon solid major fa-building"></span>
-						<h3>Society &amp; Apartment Tank Cleaning</h3>
-						<p>
-							Water tank cleaning for housing societies and apartment
-							buildings, with service planning based on tank size,
-							accessibility, and site requirements.
-						</p>
-					</li>
+				<li class="svc-card spot reveal" style="--d:.16s">
+					<span class="svc-ic"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg></span>
+					<h3>Society &amp; Apartment Tank Cleaning</h3>
+					<p>
+						Water tank cleaning for housing societies and apartment
+						buildings, with service planning based on tank size,
+						accessibility, and site requirements.
+					</p>
+					<span class="bar" aria-hidden="true"></span>
+				</li>
 
-					<li>
-						<span class="icon solid major fa-shield-alt"></span>
-						<h3>Water Tank Disinfection &amp; Sanitization</h3>
-						<p>
-							Tank disinfection and sanitization as part of the cleaning
-							process when required, helping maintain hygienic water
-							storage conditions.
-						</p>
-					</li>
+				<li class="svc-card spot reveal" style="--d:.24s">
+					<span class="svc-ic"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+					<h3>Water Tank Disinfection &amp; Sanitization</h3>
+					<p>
+						Tank disinfection and sanitization as part of the cleaning
+						process when required, helping maintain hygienic water
+						storage conditions.
+					</p>
+					<span class="bar" aria-hidden="true"></span>
+				</li>
 
-				</ul>
-			</div>
+			</ul>
 
-			<a href="#three" class="goto-next scrolly">Next</a>
+			<div class="next-wrap"><a href="#three" class="next-link goto-next">Next <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
 		</div>
 	</section>
 
 
-	<!-- Three -->
-	<section id="three" class="main special">
+	<!-- ================= Three: Why cleaning is important ================= -->
+	<section id="three" class="section">
 		<div class="container">
-			<div class="content">
+			<div class="split">
 
-				<header class="major">
-					<h2>Why Regular Water Tank Cleaning is Important</h2>
-				</header>
+				<div class="split-copy reveal">
+					<header class="section-head left">
+						<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> Why It Matters</span>
+						<h2>Why Regular Water Tank Cleaning is Important</h2>
+					</header>
 
-				<p>
-					Water tanks can gradually accumulate dirt, sludge, sediment,
-					rust particles, algae, and other deposits. If a tank is not
-					cleaned regularly, these accumulated materials can affect the
-					quality, appearance, taste, or odour of stored water. Regular
-					tank cleaning helps maintain a cleaner and more hygienic water
-					storage environment.
-				</p>
-
-				<p>
-					Professional water tank cleaning involves inspecting the tank,
-					removing accumulated sludge and deposits, cleaning the tank
-					surfaces, and carrying out disinfection or sanitization when
-					required. The cleaning approach may vary depending on the tank
-					type, size, condition, accessibility, and property requirements.
-				</p>
-
-				<p>
-					Omkar Water Tank Cleaning Services provides water tank cleaning
-					for homes, apartments, housing societies, commercial properties,
-					and industrial facilities in Pune and Chhatrapati Sambhajinagar.
-					Our service is focused on systematic cleaning, appropriate
-					equipment, clear communication, and reliable service delivery.
-				</p>
-
-				<h3>When Should a Water Tank Be Cleaned?</h3>
-
-				<p>
-					The appropriate cleaning frequency depends on factors such as
-					water quality, tank condition, usage, surrounding environment,
-					and the type of property. If you notice visible sludge, sediment,
-					unusual odour, discoloration, or deposits inside the tank,
-					professional inspection and cleaning may be appropriate.
-				</p>
-
-			</div>
-
-			<a href="#footer" class="goto-next scrolly">Contact Us</a>
-		</div>
-	</section>
-
-
-
-
-	<!-- Why Customers Trust Us -->
-	<section class="main special">
-		<div class="container">
-			<div class="content">
-
-				<header class="major">
-					<h2>Why Choose Omkar Water Tank Cleaning Services?</h2>
-				</header>
-
-				<p>
-					Customers choose Omkar Water Tank Cleaning Services for systematic
-					water tank cleaning, clear communication, reliable service, and
-					professional cleaning methods. We serve residential, apartment,
-					housing society, commercial, and industrial properties in Pune and
-					Chhatrapati Sambhajinagar.
-				</p>
-
-				<div class="row">
-
-					<div class="col-3 col-6-medium col-12-small">
-						<h2 class="counter" data-target="5000">0</h2>
-						<p>Tanks Cleaned</p>
-					</div>
-
-					<div class="col-3 col-6-medium col-12-small">
-						<h2 class="counter" data-target="12">0</h2>
-						<p>Years of Experience</p>
-					</div>
-
-					<div class="col-3 col-6-medium col-12-small">
-						<h2 class="counter" data-target="2">0</h2>
-						<p>Service Locations</p>
-					</div>
-
-					<div class="col-3 col-6-medium col-12-small">
-						<h2 class="counter" data-target="2000">0</h2>
-						<p>Happy Customers</p>
-					</div>
-
-				</div>
-
-				<p>
-					Our service approach is based on proper tank inspection, removal
-					of accumulated sludge and deposits, thorough cleaning, and
-					disinfection or sanitization when required. The exact cleaning
-					method depends on the tank type, size, condition, accessibility,
-					and site requirements.
-				</p>
-
-			</div>
-		</div>
-	</section>
-
-
-	<!-- Four - FAQ SECTION -->
-	<section id="four" class="main">
-		<div class="container">
-			<div class="content">
-
-				<header class="major">
-					<h2>Frequently Asked Questions About Water Tank Cleaning</h2>
-				</header>
-
-				<section>
-
-					<h4>How often should a water tank be cleaned?</h4>
 					<p>
-						The appropriate cleaning frequency depends on factors such as
-						water quality, tank condition, usage, surrounding environment,
-						and property type. If you notice visible sludge, sediment,
-						unusual odour, discoloration, or deposits inside the tank,
-						inspection and cleaning may be appropriate.
+						Water tanks can gradually accumulate dirt, sludge, sediment,
+						rust particles, algae, and other deposits. If a tank is not
+						cleaned regularly, these accumulated materials can affect the
+						quality, appearance, taste, or odour of stored water. Regular
+						tank cleaning helps maintain a cleaner and more hygienic water
+						storage environment.
 					</p>
 
-					<hr />
-
-					<h4>Why is professional water tank cleaning important?</h4>
 					<p>
-						Professional tank cleaning helps remove accumulated dirt,
-						sludge, sediment, algae, rust particles, and other deposits
-						from the tank. A systematic cleaning process helps maintain
-						a cleaner and more hygienic water storage environment.
+						Professional water tank cleaning involves inspecting the tank,
+						removing accumulated sludge and deposits, cleaning the tank
+						surfaces, and carrying out disinfection or sanitization when
+						required. The cleaning approach may vary depending on the tank
+						type, size, condition, accessibility, and property requirements.
 					</p>
 
-					<hr />
-
-					<h4>Do you provide residential and commercial water tank cleaning?</h4>
-					<p>
-						Yes. Omkar Water Tank Cleaning Services provides water tank
-						cleaning for homes, apartments, housing societies, offices,
-						schools, hospitals, hotels, commercial properties, and
-						industrial facilities.
-					</p>
-
-					<hr />
-
-					<h4>Do you clean both overhead and underground water tanks?</h4>
-					<p>
-						Yes. We clean both overhead and underground water tanks,
-						including different tank types such as RCC, Sintex, plastic,
-						and cement tanks, depending on site conditions and
-						accessibility.
-					</p>
-
-					<hr />
-
-					<h4>How long does water tank cleaning take?</h4>
-					<p>
-						The cleaning duration depends on the tank size, condition,
-						accessibility, and amount of accumulated deposits. The required
-						time can therefore vary from one property to another.
-					</p>
-
-					<hr />
-
-					<h4>Which areas do you serve?</h4>
 					<p>
 						Omkar Water Tank Cleaning Services provides water tank cleaning
-						services in Pune and Chhatrapati Sambhajinagar, including
-						nearby service areas where our team operates. Our service
-						coverage includes residential, apartment, society, commercial,
-						and industrial properties.
+						for homes, apartments, housing societies, commercial properties,
+						and industrial facilities in Pune and Chhatrapati Sambhajinagar.
+						Our service is focused on systematic cleaning, appropriate
+						equipment, clear communication, and reliable service delivery.
 					</p>
+				</div>
 
-					<hr />
+				<div class="split-aside">
+					<figure class="photo-card reveal" style="--d:.08s">
+						<img src="images/web/large-underground-tank-1000.webp" srcset="images/web/large-underground-tank-600.webp 600w, images/web/large-underground-tank-1000.webp 1000w" sizes="(min-width: 992px) 440px, 100vw" width="1000" height="750" alt="Large underground water storage tank after cleaning" loading="lazy" decoding="async">
+					</figure>
 
-					<h4>Do you provide water tank cleaning in Chhatrapati Sambhajinagar?</h4>
-					<p>
-						Yes. We provide professional water tank cleaning services in
-						Chhatrapati Sambhajinagar for residential properties, apartment
-						societies, commercial buildings, and other eligible properties
-						within our service area.
-					</p>
+					<div class="callout reveal" style="--d:.16s">
+						<h3><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> When Should a Water Tank Be Cleaned?</h3>
 
-					<hr />
-
-					<h4>Do you provide water tank cleaning in Pune?</h4>
-					<p>
-						Yes. We provide water tank cleaning services for residential,
-						apartment, society, commercial, and industrial properties
-						throughout our Pune service areas.
-					</p>
-
-				</section>
+						<p>
+							The appropriate cleaning frequency depends on factors such as
+							water quality, tank condition, usage, surrounding environment,
+							and the type of property. If you notice visible sludge, sediment,
+							unusual odour, discoloration, or deposits inside the tank,
+							professional inspection and cleaning may be appropriate.
+						</p>
+					</div>
+				</div>
 
 			</div>
+
+			<div class="next-wrap"><a href="#footer" class="next-link goto-next">Contact Us <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
 		</div>
 	</section>
 
 
-	<!-- Five -->
-	<section class="main special">
-		<div class="container">
-			<div class="content">
-
-				<header class="major">
-					<h2>Areas We Serve</h2>
-				</header>
-
-				<p>
-					Omkar Water Tank Cleaning Services provides professional water tank
-					cleaning services in Pune and Pimpri-Chinchwad, including Chakan,
-					Moshi, Bhosari, Wakad, Hinjewadi, Kharadi, Hadapsar, Talegaon,
-					and nearby areas within our service coverage.
-				</p>
-
-				<p>
-					We also provide water tank cleaning services in Chhatrapati
-					Sambhajinagar, including CIDCO, Waluj, Satara Parisar,
-					and nearby areas within our service coverage.
-				</p>
-
-			</div>
-		</div>
-	</section>
-
-
-
-	<!-- Before & After Images -->
-	<section class="main special">
-		<div class="container">
-			<div class="content">
-
-				<header class="major">
-					<h2>Before &amp; After Water Tank Cleaning</h2>
-				</header>
-
-				<p>
-					See real before-and-after examples of water tank cleaning work
-					by Omkar Water Tank Cleaning Services. The images show the
-					condition of water storage tanks before cleaning and their
-					condition after the cleaning process.
-				</p>
-
-				<!-- Row 1 -->
-				<div class="row">
-
-					<div class="col-6 col-12-medium">
-						<h3>Before Cleaning</h3>
-
-						<img src="images/before-cleaning-1.jpg" alt="Water tank before cleaning" loading="lazy"
-							decoding="async"
-							style="width:100%;max-width:350px;height:250px;object-fit:cover;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.2);">
-					</div>
-
-					<div class="col-6 col-12-medium">
-						<h3>After Cleaning</h3>
-
-						<img src="images/after-cleaning-1.jpg" alt="Water tank after cleaning" loading="lazy"
-							decoding="async"
-							style="width:100%;max-width:350px;height:250px;object-fit:cover;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.2);">
-					</div>
-
-				</div>
-
-				<br><br>
-
-				<!-- Row 2 -->
-				<div class="row">
-
-					<div class="col-6 col-12-medium">
-						<h3>Before Cleaning</h3>
-
-						<img src="images/before-cleaning-2.jpg" alt="Underground water tank before cleaning"
-							loading="lazy" decoding="async"
-							style="width:100%;max-width:350px;height:250px;object-fit:cover;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.2);">
-					</div>
-
-					<div class="col-6 col-12-medium">
-						<h3>After Cleaning</h3>
-
-						<img src="images/after-cleaning-2.jpg" alt="Underground water tank after cleaning"
-							loading="lazy" decoding="async"
-							style="width:100%;max-width:350px;height:250px;object-fit:cover;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.2);">
-					</div>
-
-				</div>
-
-				<br><br>
-
-				<!-- Row 3 -->
-				<div class="row">
-
-					<div class="col-6 col-12-medium">
-						<h3>Before Cleaning</h3>
-
-						<img src="images/before-cleaning-3.jpg" alt="Society water tank before cleaning" loading="lazy"
-							decoding="async"
-							style="width:100%;max-width:350px;height:250px;object-fit:cover;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.2);">
-					</div>
-
-					<div class="col-6 col-12-medium">
-						<h3>After Cleaning</h3>
-
-						<img src="images/after-cleaning-3.jpg" alt="Society water tank after cleaning" loading="lazy"
-							decoding="async"
-							style="width:100%;max-width:350px;height:250px;object-fit:cover;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.2);">
-					</div>
-
-				</div>
-
-			</div>
-		</div>
-	</section>
-
-
-
-	<!-- Our Cleaning Process -->
-	<section class="main special">
-
+	<!-- ================= Our Cleaning Process ================= -->
+	<section id="process" class="section bg-tint">
 		<div class="container">
 
-			<div class="content">
-
-				<header class="major">
-					<h2>Our Water Tank Cleaning Process</h2>
-				</header>
-
+			<header class="section-head reveal">
+				<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-cogs"/></svg> How We Work</span>
+				<h2>Our Water Tank Cleaning Process</h2>
 				<p>
 					Our water tank cleaning process is designed to remove accumulated
 					dirt, sludge, sediment, algae, and other deposits from water
 					storage tanks. We follow a systematic process based on the tank
 					type, size, condition, accessibility, and service requirements.
 				</p>
+			</header>
 
-				<div class="row">
+			<ol class="steps">
 
-					<div class="col-4 col-12-medium">
+				<li class="step reveal">
+					<span class="step-ic"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+					<h3>1. Tank Inspection</h3>
+					<p>
+						We inspect the tank to assess its condition, accessibility,
+						and the amount of accumulated sludge, dirt, sediment, or
+						other deposits before cleaning begins.
+					</p>
+				</li>
 
-						<span class="icon solid major fa-search"></span>
+				<li class="step reveal" style="--d:.08s">
+					<span class="step-ic"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></span>
+					<h3>2. Sludge &amp; Deposit Removal</h3>
+					<p>
+						Accumulated sludge, mud, algae, sediment, and loose deposits
+						are removed from the tank before the main cleaning process.
+					</p>
+				</li>
 
-						<h3>1. Tank Inspection</h3>
+				<li class="step reveal" style="--d:.16s">
+					<span class="step-ic"><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg></span>
+					<h3>3. High-Pressure Water Jet Cleaning</h3>
+					<p>
+						Tank walls, floor, corners, and accessible surfaces are thoroughly
+						cleaned using high-pressure water jets to remove remaining dirt,
+						sludge, sediment, algae, and other accumulated deposits.
+					</p>
+				</li>
 
-						<p>
-							We inspect the tank to assess its condition, accessibility,
-							and the amount of accumulated sludge, dirt, sediment, or
-							other deposits before cleaning begins.
-						</p>
+				<li class="step reveal">
+					<span class="step-ic"><svg class="icon" aria-hidden="true"><use href="#i-spray"/></svg></span>
+					<h3>4. Disinfection &amp; Sanitization</h3>
+					<p>
+						Disinfection or sanitization is carried out when required
+						as part of the service, using an appropriate method for
+						the tank and cleaning requirements.
+					</p>
+				</li>
 
+				<li class="step reveal" style="--d:.08s">
+					<span class="step-ic"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+					<h3>5. Final Inspection</h3>
+					<p>
+						After cleaning, our team performs a final inspection to
+						check the tank condition and confirm that the cleaning
+						work has been completed as required.
+					</p>
+				</li>
+
+				<li class="step reveal" style="--d:.16s">
+					<span class="step-ic"><svg class="icon" aria-hidden="true"><use href="#i-smile"/></svg></span>
+					<h3>6. Service Completion</h3>
+					<p>
+						We explain the completed work to the customer and ensure
+						that the service requirements have been addressed before
+						the tank is handed back for use.
+					</p>
+				</li>
+
+			</ol>
+		</div>
+	</section>
+
+
+	<!-- ================= Before & After Images ================= -->
+	<section id="before-after" class="section bg-white">
+		<div class="container">
+
+			<header class="section-head reveal">
+				<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg> Real Results</span>
+				<h2>Before &amp; After Water Tank Cleaning</h2>
+				<p>
+					See real before-and-after examples of water tank cleaning work
+					by Omkar Water Tank Cleaning Services. The images show the
+					condition of water storage tanks before cleaning and their
+					condition after the cleaning process.
+				</p>
+			</header>
+
+			<div class="ba-grid">
+
+				<!-- Pair 1 -->
+				<div class="reveal">
+					<div class="ba" data-ba>
+						<img src="images/before-cleaning-1.jpg" alt="Water tank before cleaning" loading="lazy" decoding="async" width="1152" height="648" class="ba-before">
+						<img src="images/after-cleaning-1.jpg" alt="Water tank after cleaning" loading="lazy" decoding="async" width="1152" height="648" class="ba-after">
+						<h3 class="ba-tag t-before">Before Cleaning</h3>
+						<h3 class="ba-tag t-after">After Cleaning</h3>
+						<span class="ba-line" aria-hidden="true"></span>
+						<span class="ba-knob" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg></span>
+						<input type="range" min="0" max="100" value="50" aria-label="Drag to compare the water tank before and after cleaning">
 					</div>
-
-					<div class="col-4 col-12-medium">
-
-						<span class="icon solid major fa-trash"></span>
-
-						<h3>2. Sludge &amp; Deposit Removal</h3>
-
-						<p>
-							Accumulated sludge, mud, algae, sediment, and loose deposits
-							are removed from the tank before the main cleaning process.
-						</p>
-
-					</div>
-
-					<div class="col-4 col-12-medium">
-
-						<span class="icon solid major fa-water"></span>
-
-						<h3>3. High-Pressure Water Jet Cleaning</h3>
-
-						<p>
-							Tank walls, floor, corners, and accessible surfaces are thoroughly
-							cleaned using high-pressure water jets to remove remaining dirt,
-							sludge, sediment, algae, and other accumulated deposits.
-						</p>
-
-					</div>
-
 				</div>
 
-				<br>
-
-				<div class="row">
-
-					<div class="col-4 col-12-medium">
-
-						<span class="icon solid major fa-pump-soap"></span>
-
-						<h3>4. Disinfection &amp; Sanitization</h3>
-
-						<p>
-							Disinfection or sanitization is carried out when required
-							as part of the service, using an appropriate method for
-							the tank and cleaning requirements.
-						</p>
-
+				<!-- Pair 2 -->
+				<div class="reveal" style="--d:.1s">
+					<div class="ba" data-ba>
+						<img src="images/before-cleaning-2.jpg" alt="Underground water tank before cleaning" loading="lazy" decoding="async" width="1152" height="648" class="ba-before">
+						<img src="images/after-cleaning-2.jpg" alt="Underground water tank after cleaning" loading="lazy" decoding="async" width="1152" height="648" class="ba-after">
+						<h3 class="ba-tag t-before">Before Cleaning</h3>
+						<h3 class="ba-tag t-after">After Cleaning</h3>
+						<span class="ba-line" aria-hidden="true"></span>
+						<span class="ba-knob" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg></span>
+						<input type="range" min="0" max="100" value="50" aria-label="Drag to compare the underground water tank before and after cleaning">
 					</div>
+				</div>
 
-					<div class="col-4 col-12-medium">
-
-						<span class="icon solid major fa-check-circle"></span>
-
-						<h3>5. Final Inspection</h3>
-
-						<p>
-							After cleaning, our team performs a final inspection to
-							check the tank condition and confirm that the cleaning
-							work has been completed as required.
-						</p>
-
+				<!-- Pair 3 -->
+				<div class="reveal" style="--d:.2s">
+					<div class="ba" data-ba>
+						<img src="images/before-cleaning-3.jpg" alt="Society water tank before cleaning" loading="lazy" decoding="async" width="1152" height="648" class="ba-before">
+						<img src="images/after-cleaning-3.jpg" alt="Society water tank after cleaning" loading="lazy" decoding="async" width="1152" height="648" class="ba-after">
+						<h3 class="ba-tag t-before">Before Cleaning</h3>
+						<h3 class="ba-tag t-after">After Cleaning</h3>
+						<span class="ba-line" aria-hidden="true"></span>
+						<span class="ba-knob" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg></span>
+						<input type="range" min="0" max="100" value="50" aria-label="Drag to compare the society water tank before and after cleaning">
 					</div>
-
-					<div class="col-4 col-12-medium">
-
-						<span class="icon solid major fa-smile"></span>
-
-						<h3>6. Service Completion</h3>
-
-						<p>
-							We explain the completed work to the customer and ensure
-							that the service requirements have been addressed before
-							the tank is handed back for use.
-						</p>
-
-					</div>
-
 				</div>
 
 			</div>
 
+			<p class="ba-hint"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg> Drag the slider on each photo to compare</p>
 		</div>
-
 	</section>
 
 
-
-	<!-- Why Choose Us -->
-
-	<section class="main special">
+	<!-- ================= Why Choose Us ================= -->
+	<section id="why-choose" class="section dark-section has-waves">
+		<div class="wave-top" aria-hidden="true"><svg viewBox="0 0 1440 56" preserveAspectRatio="none"><path fill="#fff" d="M0 0h1440v22c-180 26-360 34-540 18S540 8 360 14 120 40 0 34z"/></svg></div>
 
 		<div class="container">
 
-			<div class="content">
-
-				<header class="major">
-					<h2>Why Choose Omkar Water Tank Cleaning Services?</h2>
-				</header>
-
+			<header class="section-head reveal">
+				<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Our Strengths</span>
+				<h2>Why Choose Omkar Water Tank Cleaning Services?</h2>
 				<p>
 					Omkar Water Tank Cleaning Services focuses on systematic tank
 					cleaning, high-pressure water jet cleaning, and disinfection or
@@ -1231,133 +1645,113 @@
 					apartment, housing society, commercial, and industrial properties
 					in Pune and Chhatrapati Sambhajinagar.
 				</p>
+			</header>
 
-				<div class="row">
+			<div class="feat-grid">
 
-					<div class="col-4 col-12-medium">
-
-						<span class="icon solid major fa-check-circle"></span>
-
-						<h3>Experienced Team</h3>
-
-						<p>
-							Our team follows a systematic cleaning process and handles
-							different types of overhead and underground water tanks
-							based on their condition and site requirements.
-						</p>
-
-					</div>
-
-					<div class="col-4 col-12-medium">
-
-						<span class="icon solid major fa-water"></span>
-
-						<h3>High-Pressure Water Jet Cleaning</h3>
-
-						<p>
-							We use high-pressure water jets to thoroughly clean
-							tank walls, floors, corners, and accessible surfaces
-							after accumulated sludge and deposits are removed.
-						</p>
-
-					</div>
-
-					<div class="col-4 col-12-medium">
-
-						<span class="icon solid major fa-shield-alt"></span>
-
-						<h3>Disinfection &amp; Sanitization</h3>
-
-						<p>
-							Disinfection or sanitization is carried out when required
-							as part of the tank cleaning service to support hygienic
-							water storage conditions.
-						</p>
-
-					</div>
-
+				<div class="feat spot reveal">
+					<span class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+					<h3>Experienced Team</h3>
+					<p>
+						Our team follows a systematic cleaning process and handles
+						different types of overhead and underground water tanks
+						based on their condition and site requirements.
+					</p>
 				</div>
 
-				<br>
+				<div class="feat spot reveal" style="--d:.08s">
+					<span class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg></span>
+					<h3>High-Pressure Water Jet Cleaning</h3>
+					<p>
+						We use high-pressure water jets to thoroughly clean
+						tank walls, floors, corners, and accessible surfaces
+						after accumulated sludge and deposits are removed.
+					</p>
+				</div>
 
-				<div class="row">
+				<div class="feat spot reveal" style="--d:.16s">
+					<span class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+					<h3>Disinfection &amp; Sanitization</h3>
+					<p>
+						Disinfection or sanitization is carried out when required
+						as part of the tank cleaning service to support hygienic
+						water storage conditions.
+					</p>
+				</div>
 
-					<div class="col-4 col-12-medium">
+				<div class="feat spot reveal">
+					<span class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
+					<h3>Residential &amp; Commercial Services</h3>
+					<p>
+						We provide tank cleaning for homes, apartments, housing
+						societies, offices, schools, hospitals, hotels, commercial
+						properties, and industrial facilities.
+					</p>
+				</div>
 
-						<span class="icon solid major fa-home"></span>
+				<div class="feat spot reveal" style="--d:.08s">
+					<span class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-cogs"/></svg></span>
+					<h3>Suitable Cleaning Methods</h3>
+					<p>
+						The cleaning approach is selected according to the tank
+						type, size, condition, accessibility, and requirements
+						of the property.
+					</p>
+				</div>
 
-						<h3>Residential &amp; Commercial Services</h3>
-
-						<p>
-							We provide tank cleaning for homes, apartments, housing
-							societies, offices, schools, hospitals, hotels, commercial
-							properties, and industrial facilities.
-						</p>
-
-					</div>
-
-					<div class="col-4 col-12-medium">
-
-						<span class="icon solid major fa-cogs"></span>
-
-						<h3>Suitable Cleaning Methods</h3>
-
-						<p>
-							The cleaning approach is selected according to the tank
-							type, size, condition, accessibility, and requirements
-							of the property.
-						</p>
-
-					</div>
-
-					<div class="col-4 col-12-medium">
-
-						<span class="icon solid major fa-map-marker-alt"></span>
-
-						<h3>Pune &amp; Chhatrapati Sambhajinagar</h3>
-
-						<p>
-							Our water tank cleaning services are available across
-							our established service areas in Pune and Chhatrapati
-							Sambhajinagar.
-						</p>
-
-					</div>
-
+				<div class="feat spot reveal" style="--d:.16s">
+					<span class="feat-ic"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+					<h3>Pune &amp; Chhatrapati Sambhajinagar</h3>
+					<p>
+						Our water tank cleaning services are available across
+						our established service areas in Pune and Chhatrapati
+						Sambhajinagar.
+					</p>
 				</div>
 
 			</div>
-
 		</div>
 
+		<div class="wave-bottom" aria-hidden="true"><svg viewBox="0 0 1440 56" preserveAspectRatio="none"><path fill="#f6f8fa" d="M0 0h1440v22c-180 26-360 34-540 18S540 8 360 14 120 40 0 34z"/></svg></div>
 	</section>
 
 
-
-
-
-	<!-- Pricing Section -->
-
-	<section class="main special">
-
+	<!-- ================= Pricing Section ================= -->
+	<section id="pricing" class="section">
 		<div class="container">
+			<div class="price-grid">
 
-			<div class="content">
+				<div class="price-copy reveal">
+					<header class="section-head left">
+						<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-rupee"/></svg> Pricing</span>
+						<h2>Water Tank Cleaning Price List</h2>
+					</header>
 
-				<header class="major">
-					<h2>Water Tank Cleaning Price List</h2>
-				</header>
+					<p>
+						Our water tank cleaning prices vary according to tank capacity,
+						tank condition, accessibility, and service requirements. The
+						following prices are indicative for residential water tank
+						cleaning services.
+					</p>
 
-				<p>
-					Our water tank cleaning prices vary according to tank capacity,
-					tank condition, accessibility, and service requirements. The
-					following prices are indicative for residential water tank
-					cleaning services.
-				</p>
+					<p class="note">
+						<svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+						<span>
+							Final pricing may vary depending on tank size, condition,
+							accessibility, accumulated sludge or deposits, location,
+							and the cleaning requirements at the site. Please contact us
+							for an exact quotation before service.
+						</span>
+					</p>
 
-				<div class="table-wrapper">
+					<ul class="actions">
+						<li><a href="#contact-form-section" class="btn btn-primary">GET EXACT QUOTE <svg class="icon i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+						<li><a href="https://wa.me/918149985698" class="btn btn-green" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> WHATSAPP</a></li>
+					</ul>
+				</div>
 
-					<table>
+				<div class="price-card table-wrapper reveal" style="--d:.12s">
+					<table class="price-table">
 
 						<thead>
 							<tr>
@@ -1396,197 +1790,162 @@
 						</tbody>
 
 					</table>
-
 				</div>
 
-				<p>
-					Final pricing may vary depending on tank size, condition,
-					accessibility, accumulated sludge or deposits, location,
-					and the cleaning requirements at the site. Please contact us
-					for an exact quotation before service.
-				</p>
-
 			</div>
-
 		</div>
-
 	</section>
 
 
-
-
-	<!-- Real Work Gallery -->
-
-	<section class="main special">
-
+	<!-- ================= Real Work Gallery ================= -->
+	<section id="gallery" class="section bg-white">
 		<div class="container">
 
-			<div class="content">
-
-				<header class="major">
-					<h2>Our Real Water Tank Cleaning Work</h2>
-				</header>
-
+			<header class="section-head reveal">
+				<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg> Gallery</span>
+				<h2>Our Real Water Tank Cleaning Work</h2>
 				<p>
 					These are real photos from water tank cleaning work carried out
 					by the Omkar Water Tank Cleaning Services team. The gallery shows
 					our team, cleaning equipment, and different types of water tank
 					cleaning work at customer sites.
 				</p>
+			</header>
 
-				<div class="row">
+			<div class="gallery">
 
-					<div class="col-4 col-12-medium">
-						<img src="images/team-photo-1.png" alt="Omkar water tank cleaning team at a customer site"
-							loading="lazy" decoding="async"
-							style="width:100%;height:250px;object-fit:cover;border-radius:10px;">
-					</div>
+				<a href="images/team-photo-1.png" class="reveal" data-full="images/web/team-900.webp">
+					<picture>
+						<source type="image/webp" srcset="images/web/team-520.webp 520w, images/web/team-900.webp 900w" sizes="(min-width: 900px) 760px, 100vw">
+						<img src="images/team-photo-1.png" alt="Omkar water tank cleaning team at a customer site" loading="lazy" decoding="async" width="1448" height="1086">
+					</picture>
+					<span class="g-cap"><span>Omkar water tank cleaning team at a customer site</span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+				</a>
 
-					<div class="col-4 col-12-medium">
-						<img src="images/machine-photo-1.png"
-							alt="Water tank cleaning equipment used by the service team" loading="lazy" decoding="async"
-							style="width:100%;height:250px;object-fit:cover;border-radius:10px;">
-					</div>
+				<a href="images/machine-photo-1.png" class="reveal" style="--d:.08s" data-full="images/web/equipment-1000.webp">
+					<picture>
+						<source type="image/webp" srcset="images/web/equipment-600.webp 600w, images/web/equipment-1000.webp 1000w" sizes="(min-width: 900px) 380px, 50vw">
+						<img src="images/machine-photo-1.png" alt="Water tank cleaning equipment used by the service team" loading="lazy" decoding="async" width="1448" height="1086">
+					</picture>
+					<span class="g-cap"><span>Water tank cleaning equipment used by the service team</span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+				</a>
 
-					<div class="col-4 col-12-medium">
-						<img src="images/society-cleaning-1.png" alt="Water tank cleaning work at a housing society"
-							loading="lazy" decoding="async"
-							style="width:100%;height:250px;object-fit:cover;border-radius:10px;">
-					</div>
+				<a href="images/society-cleaning-1.png" class="reveal" style="--d:.16s" data-full="images/web/society-cleaning-1000.webp">
+					<picture>
+						<source type="image/webp" srcset="images/web/society-cleaning-600.webp 600w, images/web/society-cleaning-1000.webp 1000w" sizes="(min-width: 900px) 380px, 50vw">
+						<img src="images/society-cleaning-1.png" alt="Water tank cleaning work at a housing society" loading="lazy" decoding="async" width="1448" height="1086">
+					</picture>
+					<span class="g-cap"><span>Water tank cleaning work at a housing society</span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+				</a>
 
-				</div>
+				<a href="images/overhead-tank-1.png" class="reveal" data-full="images/web/overhead-tank-1000.webp">
+					<picture>
+						<source type="image/webp" srcset="images/web/overhead-tank-600.webp 600w, images/web/overhead-tank-1000.webp 1000w" sizes="(min-width: 900px) 380px, 50vw">
+						<img src="images/overhead-tank-1.png" alt="Overhead water tank cleaning work" loading="lazy" decoding="async" width="1448" height="1086">
+					</picture>
+					<span class="g-cap"><span>Overhead water tank cleaning work</span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+				</a>
 
-				<br>
+				<a href="images/underground-tank-1.png" class="reveal" style="--d:.08s" data-full="images/web/underground-tank-1000.webp">
+					<picture>
+						<source type="image/webp" srcset="images/web/underground-tank-600.webp 600w, images/web/underground-tank-1000.webp 1000w" sizes="(min-width: 900px) 380px, 50vw">
+						<img src="images/underground-tank-1.png" alt="Underground water tank cleaning work" loading="lazy" decoding="async" width="1448" height="1086">
+					</picture>
+					<span class="g-cap"><span>Underground water tank cleaning work</span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+				</a>
 
-				<div class="row">
-
-					<div class="col-4 col-12-medium">
-						<img src="images/overhead-tank-1.png" alt="Overhead water tank cleaning work" loading="lazy"
-							decoding="async" style="width:100%;height:250px;object-fit:cover;border-radius:10px;">
-					</div>
-
-					<div class="col-4 col-12-medium">
-						<img src="images/underground-tank-1.png" alt="Underground water tank cleaning work"
-							loading="lazy" decoding="async"
-							style="width:100%;height:250px;object-fit:cover;border-radius:10px;">
-					</div>
-
-					<div class="col-4 col-12-medium">
-						<img src="images/customer-site-1.png" alt="Water tank cleaning work at a customer site"
-							loading="lazy" decoding="async"
-							style="width:100%;height:250px;object-fit:cover;border-radius:10px;">
-					</div>
-
-				</div>
+				<a href="images/customer-site-1.png" class="reveal" style="--d:.16s" data-full="images/web/customer-site-1000.webp">
+					<picture>
+						<source type="image/webp" srcset="images/web/customer-site-600.webp 600w, images/web/customer-site-1000.webp 1000w" sizes="(min-width: 900px) 380px, 100vw">
+						<img src="images/customer-site-1.png" alt="Water tank cleaning work at a customer site" loading="lazy" decoding="async" width="1448" height="1086">
+					</picture>
+					<span class="g-cap"><span>Water tank cleaning work at a customer site</span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+				</a>
 
 			</div>
-
 		</div>
-
 	</section>
 
 
-
-
-
-	<!-- Work Videos -->
-
-	<section class="main special">
+	<!-- ================= Work Videos ================= -->
+	<section id="videos" class="section dark-section has-waves">
+		<div class="wave-top" aria-hidden="true"><svg viewBox="0 0 1440 56" preserveAspectRatio="none"><path fill="#fff" d="M0 0h1440v22c-180 26-360 34-540 18S540 8 360 14 120 40 0 34z"/></svg></div>
 
 		<div class="container">
 
-			<div class="content">
-
-				<header class="major">
-					<h2>Water Tank Cleaning Work Videos</h2>
-				</header>
-
+			<header class="section-head reveal">
+				<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Watch Our Work</span>
+				<h2>Water Tank Cleaning Work Videos</h2>
 				<p>
 					Watch real videos from our water tank cleaning work, showing
 					our cleaning process, society tank cleaning, and before-and-after
 					results at customer sites.
 				</p>
+			</header>
+
+			<div class="reels">
 
 				<!-- Video 1 -->
-				<div style="margin-bottom:50px;">
-
+				<div class="reel reveal">
+					<div class="reel-frame">
+						<video controls playsinline preload="metadata">
+							<source src="videos/tank-cleaning-process.mp4" type="video/mp4">
+							Your browser does not support the video element.
+						</video>
+					</div>
 					<h3>Water Tank Cleaning Process</h3>
-
-					<video controls playsinline preload="metadata"
-						style="width:100%;max-width:250px;height:450px;object-fit:cover;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.3);">
-
-						<source src="videos/tank-cleaning-process.mp4" type="video/mp4">
-
-						Your browser does not support the video element.
-
-					</video>
-
 				</div>
 
 				<!-- Video 2 -->
-				<div style="margin-bottom:50px;">
-
+				<div class="reel reveal" style="--d:.08s">
+					<div class="reel-frame">
+						<video controls playsinline preload="metadata">
+							<source src="videos/society-cleaning-video.mp4" type="video/mp4">
+							Your browser does not support the video element.
+						</video>
+					</div>
 					<h3>Society Water Tank Cleaning</h3>
-
-					<video controls playsinline preload="metadata"
-						style="width:100%;max-width:250px;height:450px;object-fit:cover;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.3);">
-
-						<source src="videos/society-cleaning-video.mp4" type="video/mp4">
-
-						Your browser does not support the video element.
-
-					</video>
-
 				</div>
 
 				<!-- Video 3 -->
-				<div style="margin-bottom:50px;">
-
+				<div class="reel reveal" style="--d:.16s">
+					<div class="reel-frame">
+						<video controls playsinline preload="metadata">
+							<source src="videos/before-video.mp4" type="video/mp4">
+							Your browser does not support the video element.
+						</video>
+					</div>
 					<h3>Water Tank Before Cleaning</h3>
-
-					<video controls playsinline preload="metadata"
-						style="width:100%;max-width:250px;height:450px;object-fit:cover;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.3);">
-
-						<source src="videos/before-video.mp4" type="video/mp4">
-
-						Your browser does not support the video element.
-
-					</video>
-
 				</div>
 
 				<!-- Video 4 -->
-				<div>
-
+				<div class="reel reveal" style="--d:.24s">
+					<div class="reel-frame">
+						<video controls playsinline preload="metadata">
+							<source src="videos/after-video.mp4" type="video/mp4">
+							Your browser does not support the video element.
+						</video>
+					</div>
 					<h3>Water Tank After Cleaning</h3>
-
-					<video controls playsinline preload="metadata"
-						style="width:100%;max-width:250px;height:450px;object-fit:cover;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.3);">
-
-						<source src="videos/after-video.mp4" type="video/mp4">
-
-						Your browser does not support the video element.
-
-					</video>
-
 				</div>
 
 			</div>
-
 		</div>
 
+		<div class="wave-bottom" aria-hidden="true"><svg viewBox="0 0 1440 56" preserveAspectRatio="none"><path fill="#f6f8fa" d="M0 0h1440v22c-180 26-360 34-540 18S540 8 360 14 120 40 0 34z"/></svg></div>
 	</section>
 
-	<!--REVIEW SECTION -->
-	<section class="main special">
 
+	<!-- ================= REVIEW SECTION ================= -->
+	<section id="reviews" class="section">
 		<div class="container">
+			<div class="review-card reveal">
 
-			<div class="content">
+				<div class="stars" aria-hidden="true">
+					<svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
+				</div>
 
-				<header class="major">
-					<h2>Google Reviews for Our Water Tank Cleaning Services</h2>
-				</header>
+				<h2>Google Reviews for Our Water Tank Cleaning Services</h2>
 
 				<p>See customer reviews for Omkar Water Tank Cleaning Services
 					on Google. Reviews from our Pune and Chhatrapati Sambhajinagar
@@ -1594,336 +1953,654 @@
 					our water tank cleaning services and customer experience.
 				</p>
 
-				<ul class="actions special">
+				<ul class="actions">
 
 					<li>
-						<a href="https://share.google/raCLcf2REgD5Yyd9T" class="button primary" target="_blank">
-
-							Pune Reviews
+						<a href="https://share.google/raCLcf2REgD5Yyd9T" class="btn btn-primary" target="_blank" rel="noopener">
+							<svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Pune Reviews
 						</a>
 					</li>
 
 					<li>
-						<a href="https://share.google/XkB8OwDsejqxqaXz7" class="button primary" target="_blank">
-
-							Sambhajinagar Reviews
+						<a href="https://share.google/XkB8OwDsejqxqaXz7" class="btn btn-primary" target="_blank" rel="noopener">
+							<svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Sambhajinagar Reviews
 						</a>
 					</li>
 
 				</ul>
 
 			</div>
-
 		</div>
-
 	</section>
 
 
-	<!-- Branch Locations -->
-
-	<section class="main special">
-
+	<!-- ================= Four: FAQ SECTION ================= -->
+	<section id="four" class="section faq-section">
 		<div class="container">
 
-			<div class="content">
+			<header class="section-head reveal">
+				<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg> FAQ</span>
+				<h2>Frequently Asked Questions About Water Tank Cleaning</h2>
+			</header>
 
-				<header class="major">
-					<h2>Our Water Tank Cleaning Branch Locations</h2>
-				</header>
+			<div class="faq-list">
 
+				<details class="faq-item reveal" open>
+					<summary>
+						<span class="faq-q" aria-hidden="true">Q1</span>
+						<h3>How often should a water tank be cleaned?</h3>
+						<span class="faq-toggle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+					</summary>
+					<div class="faq-answer">
+						<p>
+							The appropriate cleaning frequency depends on factors such as
+							water quality, tank condition, usage, surrounding environment,
+							and property type. If you notice visible sludge, sediment,
+							unusual odour, discoloration, or deposits inside the tank,
+							inspection and cleaning may be appropriate.
+						</p>
+					</div>
+				</details>
+
+				<details class="faq-item reveal" style="--d:.04s">
+					<summary>
+						<span class="faq-q" aria-hidden="true">Q2</span>
+						<h3>Why is professional water tank cleaning important?</h3>
+						<span class="faq-toggle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+					</summary>
+					<div class="faq-answer">
+						<p>
+							Professional tank cleaning helps remove accumulated dirt,
+							sludge, sediment, algae, rust particles, and other deposits
+							from the tank. A systematic cleaning process helps maintain
+							a cleaner and more hygienic water storage environment.
+						</p>
+					</div>
+				</details>
+
+				<details class="faq-item reveal" style="--d:.08s">
+					<summary>
+						<span class="faq-q" aria-hidden="true">Q3</span>
+						<h3>Do you provide residential and commercial water tank cleaning?</h3>
+						<span class="faq-toggle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+					</summary>
+					<div class="faq-answer">
+						<p>
+							Yes. Omkar Water Tank Cleaning Services provides water tank
+							cleaning for homes, apartments, housing societies, offices,
+							schools, hospitals, hotels, commercial properties, and
+							industrial facilities.
+						</p>
+					</div>
+				</details>
+
+				<details class="faq-item reveal" style="--d:.12s">
+					<summary>
+						<span class="faq-q" aria-hidden="true">Q4</span>
+						<h3>Do you clean both overhead and underground water tanks?</h3>
+						<span class="faq-toggle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+					</summary>
+					<div class="faq-answer">
+						<p>
+							Yes. We clean both overhead and underground water tanks,
+							including different tank types such as RCC, Sintex, plastic,
+							and cement tanks, depending on site conditions and
+							accessibility.
+						</p>
+					</div>
+				</details>
+
+				<details class="faq-item reveal" style="--d:.16s">
+					<summary>
+						<span class="faq-q" aria-hidden="true">Q5</span>
+						<h3>How long does water tank cleaning take?</h3>
+						<span class="faq-toggle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+					</summary>
+					<div class="faq-answer">
+						<p>
+							The cleaning duration depends on the tank size, condition,
+							accessibility, and amount of accumulated deposits. The required
+							time can therefore vary from one property to another.
+						</p>
+					</div>
+				</details>
+
+				<details class="faq-item reveal" style="--d:.2s">
+					<summary>
+						<span class="faq-q" aria-hidden="true">Q6</span>
+						<h3>Which areas do you serve?</h3>
+						<span class="faq-toggle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+					</summary>
+					<div class="faq-answer">
+						<p>
+							Omkar Water Tank Cleaning Services provides water tank cleaning
+							services in Pune and Chhatrapati Sambhajinagar, including
+							nearby service areas where our team operates. Our service
+							coverage includes residential, apartment, society, commercial,
+							and industrial properties.
+						</p>
+					</div>
+				</details>
+
+				<details class="faq-item reveal" style="--d:.24s">
+					<summary>
+						<span class="faq-q" aria-hidden="true">Q7</span>
+						<h3>Do you provide water tank cleaning in Chhatrapati Sambhajinagar?</h3>
+						<span class="faq-toggle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+					</summary>
+					<div class="faq-answer">
+						<p>
+							Yes. We provide professional water tank cleaning services in
+							Chhatrapati Sambhajinagar for residential properties, apartment
+							societies, commercial buildings, and other eligible properties
+							within our service area.
+						</p>
+					</div>
+				</details>
+
+				<details class="faq-item reveal" style="--d:.28s">
+					<summary>
+						<span class="faq-q" aria-hidden="true">Q8</span>
+						<h3>Do you provide water tank cleaning in Pune?</h3>
+						<span class="faq-toggle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+					</summary>
+					<div class="faq-answer">
+						<p>
+							Yes. We provide water tank cleaning services for residential,
+							apartment, society, commercial, and industrial properties
+							throughout our Pune service areas.
+						</p>
+					</div>
+				</details>
+
+			</div>
+		</div>
+	</section>
+
+
+	<!-- ================= Five: Areas We Serve ================= -->
+	<section id="areas" class="section">
+		<div class="container">
+
+			<header class="section-head reveal">
+				<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg> Service Areas</span>
+				<h2>Areas We Serve</h2>
+			</header>
+
+			<div class="areas-grid">
+
+				<div class="area-panel spot reveal">
+					<div class="ap-head"><span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span> Pune &amp; Pimpri-Chinchwad</div>
+					<p>
+						Omkar Water Tank Cleaning Services provides professional water tank
+						cleaning services in Pune and Pimpri-Chinchwad, including Chakan,
+						Moshi, Bhosari, Wakad, Hinjewadi, Kharadi, Hadapsar, Talegaon,
+						and nearby areas within our service coverage.
+					</p>
+					<ul class="chips">
+						<li><a href="water-tank-cleaning-chakan.html">Chakan <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+						<li><a href="water-tank-cleaning-moshi.html">Moshi <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+						<li><a href="water-tank-cleaning-bhosari.html">Bhosari <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+						<li><a href="water-tank-cleaning-wakad.html">Wakad <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+						<li><a href="water-tank-cleaning-hinjewadi.html">Hinjewadi <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+						<li><a href="water-tank-cleaning-kharadi.html">Kharadi <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+						<li><a href="water-tank-cleaning-hadapsar.html">Hadapsar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+						<li><span>Talegaon</span></li>
+					</ul>
+				</div>
+
+				<div class="area-panel spot reveal" style="--d:.1s">
+					<div class="ap-head"><span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span> Chhatrapati Sambhajinagar</div>
+					<p>
+						We also provide water tank cleaning services in Chhatrapati
+						Sambhajinagar, including CIDCO, Waluj, Satara Parisar,
+						and nearby areas within our service coverage.
+					</p>
+					<ul class="chips">
+						<li><span>CIDCO</span></li>
+						<li><span>Waluj</span></li>
+						<li><span>Satara Parisar</span></li>
+					</ul>
+				</div>
+
+			</div>
+		</div>
+	</section>
+
+
+	<!-- ================= SERVICE CITIES ================= -->
+	<section id="cities" class="section" style="padding-top:0">
+		<div class="container">
+
+			<header class="section-head reveal">
+				<h2>Water Tank Cleaning Services by City</h2>
+				<p>
+					Choose your city to view local water tank cleaning services,
+					service areas, and location-specific information.
+				</p>
+			</header>
+
+			<div class="city-grid">
+
+				<!-- Pune Card -->
+				<a href="water-tank-cleaning-pune.html" class="city-card reveal"
+					aria-label="View water tank cleaning services in Pune and Pimpri-Chinchwad">
+					<div>
+						<h3><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Pune &amp; Pimpri-Chinchwad</h3>
+						<p>Water tank cleaning services and local service areas</p>
+					</div>
+					<span class="go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+				</a>
+
+				<!-- Chhatrapati Sambhajinagar Card -->
+				<a href="water-tank-cleaning-chhatrapati-sambhajinagar.html" class="city-card alt reveal" style="--d:.1s"
+					aria-label="View water tank cleaning services in Chhatrapati Sambhajinagar">
+					<div>
+						<h3><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Chhatrapati Sambhajinagar</h3>
+						<p>Water tank cleaning services and local service areas</p>
+					</div>
+					<span class="go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+				</a>
+
+			</div>
+		</div>
+	</section>
+
+
+	<!-- ================= Branch Locations ================= -->
+	<section id="branches" class="section bg-white">
+		<div class="container">
+
+			<header class="section-head reveal">
+				<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg> Find Us</span>
+				<h2>Our Water Tank Cleaning Branch Locations</h2>
 				<p>
 					Omkar Water Tank Cleaning Services has service locations in
 					Pune and Chhatrapati Sambhajinagar. Use the Google Maps locations
 					below to find the relevant branch and service location.
 				</p>
-
-				<br>
-
-				<h3>Pune Branch</h3>
-
-				<iframe
-					src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.472662881995!2d73.802939!3d18.507222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bfc3b2a608f3%3A0x1f5ee86d4de68203!2sOMKAR%20WATER%20TANK%20CLEANING%20SERVICE!5e0!3m2!1sen!2sin!4v1781687566917!5m2!1sen!2sin"
-					width="100%" height="350" style="border:0;border-radius:15px;" allowfullscreen="" loading="lazy"
-					referrerpolicy="no-referrer-when-downgrade">
-				</iframe>
-
-				<br><br><br>
-
-				<h3>Chhatrapati Sambhajinagar Branch</h3>
-
-				<iframe
-					src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3752.417344374101!2d75.372831!3d19.865000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdba381601ea5ab%3A0xbdc14d3c1427c355!2sOMKAR%20WATER%20TANK%20CLEANING%20SERVISES!5e0!3m2!1sen!2sin!4v1781687656220!5m2!1sen!2sin"
-					width="100%" height="350" style="border:0;border-radius:15px;" allowfullscreen="" loading="lazy"
-					referrerpolicy="no-referrer-when-downgrade">
-				</iframe>
-
-			</div>
-
-		</div>
-
-	</section>
-
-
-	<!-- ===================== SERVICE CITIES ===================== -->
-
-	<section class="main special">
-
-		<div class="container">
-
-			<div class="content">
-
-				<header class="major">
-					<h2>Water Tank Cleaning Services by City</h2>
-					<p>
-						Choose your city to view local water tank cleaning services,
-						service areas, and location-specific information.
-					</p>
-				</header>
-
-				<!-- Pune Card -->
-
-				<a href="water-tank-cleaning-pune.html" style="text-decoration:none;color:inherit;"
-					aria-label="View water tank cleaning services in Pune and Pimpri-Chinchwad">
-
-					<div style="
-					max-width:650px;
-					margin:0 auto 25px;
-					background:#fff;
-					border-radius:18px;
-					padding:22px 30px;
-					box-shadow:0 8px 25px rgba(0,0,0,.10);
-					display:flex;
-					justify-content:space-between;
-					align-items:center;
-					transition:.3s;
-					cursor:pointer;
-				" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 15px 35px rgba(0,0,0,.18)'"
-						onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 25px rgba(0,0,0,.10)'">
-
-						<div style="text-align:left;">
-
-							<h3 style="margin:0;font-size:28px;">
-								📍 Pune &amp; Pimpri-Chinchwad
-							</h3>
-
-							<p style="margin:8px 0 0;color:#202020;">
-								Water tank cleaning services and local service areas
-							</p>
-
-						</div>
-
-					</div>
-
-				</a>
-
-
-				<!-- Chhatrapati Sambhajinagar Card -->
-
-				<a href="water-tank-cleaning-chhatrapati-sambhajinagar.html" style="text-decoration:none;color:inherit;"
-					aria-label="View water tank cleaning services in Chhatrapati Sambhajinagar">
-
-					<div style="
-					max-width:650px;
-					margin:0 auto;
-					background:#fff;
-					border-radius:18px;
-					padding:22px 30px;
-					box-shadow:0 8px 25px rgba(0,0,0,.10);
-					display:flex;
-					justify-content:space-between;
-					align-items:center;
-					transition:.3s;
-					cursor:pointer;
-				" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 15px 35px rgba(0,0,0,.18)'"
-						onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 25px rgba(0,0,0,.10)'">
-
-						<div style="text-align:left;">
-
-							<h3 style="margin:0;font-size:28px;">
-								📍 Chhatrapati Sambhajinagar
-							</h3>
-
-							<p style="margin:8px 0 0;color:#202020;">
-								Water tank cleaning services and local service areas
-							</p>
-
-						</div>
-
-					</div>
-
-				</a>
-
-			</div>
-
-		</div>
-
-	</section>
-
-
-
-	<!-- Footer -->
-
-	<section id="footer">
-
-		<div class="container">
-
-			<header class="major">
-				<h2>Contact Omkar Water Tank Cleaning Services</h2>
 			</header>
 
-			<section id="contact-form-section">
+			<div class="map-grid">
 
-				<div class="contact-card">
-
-					<h3>Request Water Tank Cleaning Service</h3>
-
-					<p>Fill out the form below and our team will contact you shortly.</p>
-
-					<form method="POST" action="https://formsubmit.co/Omkar050799@gmail.com">
-
-						<input type="hidden" name="_captcha" value="false">
-						<input type="hidden" name="_subject" value="New Lead From Omkar Water Tank Cleaning Website">
-
-						<input type="hidden" name="_next" value="https://omkarwatertankcleaning.in/thank-you.html">
-
-						<div class="form-group">
-							<input type="text" name="name" placeholder="Your Full Name" required>
-						</div>
-
-						<div class="form-group">
-							<input type="tel" name="mobile" placeholder="Mobile Number" pattern="[0-9]{10}" required>
-						</div>
-
-						<div class="form-group">
-							<textarea name="message" placeholder="Tank Size, Location & Service Requirement" rows="5"
-								required></textarea>
-						</div>
-
-						<button type="submit" class="submit-btn">
-							REQUEST SERVICE
-						</button>
-
-					</form>
-
-					<div class="quick-contact">
-
-						<p>Need Immediate Service?</p>
-
-						<a href="tel:+918149985698" class="call-btn">
-							Call Now
-						</a>
-
-						<a href="https://wa.me/918149985698" target="_blank" class="whatsapp-btn">
-							WhatsApp
-						</a>
-
+				<div class="map-card reveal">
+					<div class="mc-head">
+						<h3><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Pune Branch</h3>
+						<a class="mc-link" href="https://share.google/raCLcf2REgD5Yyd9T" target="_blank" rel="noopener">Open in Maps <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 					</div>
-
+					<iframe
+						src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.472662881995!2d73.802939!3d18.507222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bfc3b2a608f3%3A0x1f5ee86d4de68203!2sOMKAR%20WATER%20TANK%20CLEANING%20SERVICE!5e0!3m2!1sen!2sin!4v1781687566917!5m2!1sen!2sin"
+						width="100%" height="350" title="Pune Branch location on Google Maps" allowfullscreen="" loading="lazy"
+						referrerpolicy="no-referrer-when-downgrade">
+					</iframe>
 				</div>
 
-			</section>
+				<div class="map-card reveal" style="--d:.1s">
+					<div class="mc-head">
+						<h3><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Chhatrapati Sambhajinagar Branch</h3>
+						<a class="mc-link" href="https://share.google/XkB8OwDsejqxqaXz7" target="_blank" rel="noopener">Open in Maps <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+					</div>
+					<iframe
+						src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3752.417344374101!2d75.372831!3d19.865000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdba381601ea5ab%3A0xbdc14d3c1427c355!2sOMKAR%20WATER%20TANK%20CLEANING%20SERVISES!5e0!3m2!1sen!2sin!4v1781687656220!5m2!1sen!2sin"
+						width="100%" height="350" title="Chhatrapati Sambhajinagar Branch location on Google Maps" allowfullscreen="" loading="lazy"
+						referrerpolicy="no-referrer-when-downgrade">
+					</iframe>
+				</div>
 
-			<ul class="icons">
+			</div>
+		</div>
+	</section>
 
-				<li>
-					<a href="https://share.google/raCLcf2REgD5Yyd9T" target="_blank"
-						class="icon solid alt fa-map-marker-alt">
-						<span class="label">Pune Branch</span>
+
+	<!-- ================= Contact (Footer) ================= -->
+	<section class="contact" id="footer">
+		<div class="container">
+			<div class="contact-grid">
+
+				<div class="contact-intro reveal">
+					<span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg> Contact</span>
+					<h2 class="section-title">Contact Omkar Water Tank Cleaning Services</h2>
+
+					<figure class="contact-photo">
+						<picture>
+							<source type="image/webp" srcset="images/web/customer-site-600.webp 600w, images/web/customer-site-1000.webp 1000w" sizes="(min-width: 992px) 480px, 100vw">
+							<img src="images/customer-site-1.png" width="1448" height="1086" alt="Omkar team with cleaning equipment at a customer site" loading="lazy" decoding="async">
+						</picture>
+					</figure>
+
+					<div class="quick-contact">
+						<p>Need Immediate Service?</p>
+						<div class="row">
+							<a href="tel:+918149985698" class="btn btn-primary call-btn"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Call Now</a>
+							<a href="https://wa.me/918149985698" target="_blank" rel="noopener" class="btn btn-green whatsapp-btn"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> WhatsApp</a>
+						</div>
+					</div>
+
+					<ul class="social icons">
+						<li><a href="https://share.google/raCLcf2REgD5Yyd9T" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="label">Pune Branch</span></a></li>
+						<li><a href="mailto:Omkar050799@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span class="label">Email</span></a></li>
+						<li><a href="https://www.youtube.com/@omkartankcleaningservice" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg><span class="label">YouTube</span></a></li>
+						<li><a href="https://www.instagram.com/omkarcleaningservice?igsh=emJ4NnRoZ2F2a3Vm" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg><span class="label">Instagram</span></a></li>
+						<li><a href="https://www.facebook.com/people/Omkar-water-tank-cleaning-Maharashtra/61591151123723/?mibextid=wwXIfr&rdid=YfOgFfohtgctJeIw&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1LbmfQfDBu%2F%3Fmibextid%3DwwXIfr" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg><span class="label">Facebook</span></a></li>
+						<li><a href="https://share.google/XkB8OwDsejqxqaXz7" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="label">Sambhajinagar Branch</span></a></li>
+					</ul>
+				</div>
+
+				<section id="contact-form-section" class="reveal" style="--d:.12s">
+					<div class="contact-card">
+
+						<h3>Request Water Tank Cleaning Service</h3>
+
+						<p>Fill out the form below and our team will contact you shortly.</p>
+
+						<form method="POST" action="https://formsubmit.co/Omkar050799@gmail.com">
+
+							<input type="hidden" name="_captcha" value="false">
+							<input type="hidden" name="_subject" value="New Lead From Omkar Water Tank Cleaning Website">
+
+							<input type="hidden" name="_next" value="https://omkarwatertankcleaning.in/thank-you.html">
+
+							<div class="form-group">
+								<svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+								<input type="text" name="name" placeholder="Your Full Name" aria-label="Your Full Name" autocomplete="name" required>
+							</div>
+
+							<div class="form-group">
+								<svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+								<input type="tel" name="mobile" placeholder="Mobile Number" aria-label="Mobile Number" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" required>
+							</div>
+
+							<div class="form-group">
+								<svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>
+								<textarea name="message" placeholder="Tank Size, Location &amp; Service Requirement" aria-label="Tank Size, Location &amp; Service Requirement" rows="5"
+									required></textarea>
+							</div>
+
+							<button type="submit" class="btn btn-primary submit-btn">
+								REQUEST SERVICE <svg class="icon i-send" aria-hidden="true"><use href="#i-send"/></svg><span class="spinner" aria-hidden="true"></span>
+							</button>
+
+						</form>
+
+					</div>
+				</section>
+
+			</div>
+		</div>
+	</section>
+
+
+	<!-- ================= Site footer ================= -->
+	<footer class="site-footer home-footer">
+		<div class="container">
+
+			<div class="foot-grid">
+				<div class="foot-brand">
+					<a href="#header" class="brand" aria-label="Omkar Water Tank Cleaning Services – Back to top">
+						<img class="brand-logo" src="images/web/logo-160.webp" width="48" height="48" alt="" loading="lazy">
+						<span class="brand-text"><strong>Omkar</strong><small>Water Tank Cleaning</small></span>
 					</a>
-				</li>
+					<p>Official Contact - <a href="tel:+918149985698"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> +91 8149985698</a></p>
+				</div>
 
-				<li>
-					<a href="mailto:Omkar050799@gmail.com" class="icon solid alt fa-envelope">
-						<span class="label">Email</span>
-					</a>
-				</li>
-
-				<li>
-					<a href="https://www.youtube.com/@omkartankcleaningservice" target="_blank"
-						class="icon brands alt fa-youtube">
-						<span class="label">YouTube</span>
-					</a>
-				</li>
-
-				<li>
-					<a href="https://www.instagram.com/omkarcleaningservice?igsh=emJ4NnRoZ2F2a3Vm" target="_blank"
-						class="icon brands alt fa-instagram">
-						<span class="label">Instagram</span>
-					</a>
-				</li>
-
-				<li>
-					<a href="https://www.facebook.com/people/Omkar-water-tank-cleaning-Maharashtra/61591151123723/?mibextid=wwXIfr&rdid=YfOgFfohtgctJeIw&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1LbmfQfDBu%2F%3Fmibextid%3DwwXIfr"
-						target="_blank" class="icon brands alt fa-facebook-f">
-						<span class="label">Facebook</span>
-					</a>
-				</li>
-
-				<li>
-					<a href="https://share.google/XkB8OwDsejqxqaXz7" target="_blank"
-						class="icon solid alt fa-map-marker-alt">
-						<span class="label">Sambhajinagar Branch</span>
-					</a>
-				</li>
-
-			</ul>
-
-			<ul class="copyright">
-				<li>&copy; 2026 Omkar Water Tank Cleaning Services</li>
-				<li>Official Contact - +91 8149985698</li>
-				<li>
+				<div class="foot-col">
+					<h3><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Chhatrapati Sambhajinagar</h3>
 					<address>Branch Address :
 						Plot No-192, New ST Colony,HPCL Housing Colony,
 						N-2 CIDCO,Chhatrapati Sambhajinagar,
 						Maharashtra - 431006
 					</address>
-				</li>
+				</div>
 
-				<li>
+				<div class="foot-col">
+					<h3><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Pune</h3>
 					<address>Branch Address:
 						1st floor, Sai Sayaji Apartment, beside CNG petrol pump,
 						Ramkrishna Paramhans Nagar, Kothrud, Pune,
 						Maharashtra -411038
 					</address>
-				</li>
+				</div>
+			</div>
+
+			<ul class="copyright">
+				<li>&copy; 2026 Omkar Water Tank Cleaning Services</li>
 				<li><a href="privacy-policy.html">Privacy Policy</a></li>
-				<li><a href="terms-and-conditions.html">Terms & Conditions</a></li>
+				<li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
 			</ul>
 
 		</div>
+	</footer>
 
 
-	</section>
+	<!-- Floating actions (desktop) -->
+	<div class="float-actions">
+		<button class="to-top" type="button" aria-label="Back to top">
+			<svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="track" cx="28" cy="28" r="25"/><circle class="bar" cx="28" cy="28" r="25"/></svg>
+			<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>
+		</button>
+		<a href="https://wa.me/918149985698" class="fa-wa whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+		<a href="tel:+918149985698" class="fa-call call-float" aria-label="Call"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+	</div>
+
+	<!-- Back to top (mobile) -->
+	<button class="to-top to-top-mobile" type="button" aria-label="Back to top">
+		<svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="track" cx="28" cy="28" r="25"/><circle class="bar" cx="28" cy="28" r="25"/></svg>
+		<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>
+	</button>
+
+	<!-- Sticky action bar (mobile) -->
+	<nav class="mobile-bar" aria-label="Quick actions">
+		<a href="tel:+918149985698" class="mb-call"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+		<a href="https://wa.me/918149985698" class="mb-wa" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+		<a href="#contact-form-section" class="mb-book"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Book</a>
+	</nav>
+
+	<!-- Gallery lightbox -->
+	<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+		<button class="lb-btn lb-close" type="button" aria-label="Close photo viewer"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+		<button class="lb-btn lb-prev" type="button" aria-label="Previous photo"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+		<figure><img src="" alt=""><figcaption></figcaption></figure>
+		<button class="lb-btn lb-next" type="button" aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+	</div>
 
 
-	<!-- Scripts -->
+	<!-- Scripts (vanilla JS, no jQuery) -->
+	<script>
+	(function () {
+		var d = document, w = window, body = d.body;
+		body.classList.remove('no-js'); d.documentElement.classList.add('js'); w.__omkarReady = true;
+		var reduce = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var mq = function (q) { return w.matchMedia(q).matches; };
 
-	<script src="assets/js/jquery.min.js"></script>
+		/* ---- Rising bubbles in hero (decorative) ---- */
+		var bubbles = d.querySelector('.bubbles');
+		if (bubbles && !reduce) {
+			for (var b = 0; b < 18; b++) {
+				var s = d.createElement('span'), size = 6 + Math.random() * 22;
+				s.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + size + 'px;height:' + size + 'px;animation-duration:' +
+					(9 + Math.random() * 10) + 's;animation-delay:' + (-Math.random() * 18) + 's;';
+				bubbles.appendChild(s);
+			}
+		}
 
-	<script src="assets/js/jquery.scrollex.min.js"></script>
+		/* ---- Scroll-linked UI: header shadow, progress bar, back-to-top ring ---- */
+		var header = d.querySelector('.site-header'), bar = d.querySelector('.read-progress');
+		var rings = d.querySelectorAll('.to-top'), ringBars = d.querySelectorAll('.to-top .bar');
+		var ticking = false;
+		function onScroll() {
+			var y = w.scrollY, max = d.documentElement.scrollHeight - w.innerHeight, p = max > 0 ? y / max : 0;
+			header.classList.toggle('is-scrolled', y > 8);
+			bar.style.transform = 'scaleX(' + p + ')';
+			ringBars.forEach(function (c) { c.style.strokeDashoffset = 157 - 157 * p; });
+			rings.forEach(function (r) { r.classList.toggle('is-visible', y > 700); });
+			ticking = false;
+		}
+		w.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+		onScroll();
+		rings.forEach(function (r) { r.addEventListener('click', function () { w.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }); });
 
-	<script src="assets/js/jquery.scrolly.min.js"></script>
+		/* ---- Mobile action bar slides in ---- */
+		var mbar = d.querySelector('.mobile-bar');
+		setTimeout(function () { mbar.classList.add('is-visible'); }, 500);
 
-	<script src="assets/js/browser.min.js"></script>
+		/* ---- Mobile menu ---- */
+		var toggle = d.querySelector('.menu-toggle'), menu = d.getElementById('mobile-menu');
+		function setMenu(open) {
+			toggle.setAttribute('aria-expanded', open);
+			toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+			toggle.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+			if (open) { menu.hidden = false; requestAnimationFrame(function () { menu.classList.add('is-open'); }); }
+			else { menu.classList.remove('is-open'); setTimeout(function () { menu.hidden = true; }, 250); }
+			body.style.overflow = open ? 'hidden' : '';
+		}
+		toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
+		menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+		d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') setMenu(false); });
 
-	<script src="assets/js/breakpoints.min.js"></script>
+		/* ---- FAQ: smooth open / close ---- */
+		d.querySelectorAll('.faq-item').forEach(function (item) {
+			var summary = item.querySelector('summary'), anim = null;
+			summary.addEventListener('click', function (e) {
+				if (reduce || !item.animate) return;
+				e.preventDefault();
+				if (anim) anim.cancel();
+				var start = item.offsetHeight;
+				if (item.open) {
+					var end = summary.offsetHeight + 2;
+					anim = item.animate({ height: [start + 'px', end + 'px'] }, { duration: 320, easing: 'cubic-bezier(.22,.61,.36,1)' });
+					anim.onfinish = function () { item.open = false; anim = null; };
+				} else {
+					item.style.height = start + 'px'; item.open = true;
+					var full = item.scrollHeight; item.style.height = '';
+					anim = item.animate({ height: [start + 'px', full + 'px'] }, { duration: 380, easing: 'cubic-bezier(.22,.61,.36,1)' });
+					anim.onfinish = function () { anim = null; };
+				}
+			});
+		});
 
-	<script src="assets/js/util.js"></script>
+		/* ---- Before / after sliders ---- */
+		d.querySelectorAll('[data-ba]').forEach(function (ba) {
+			var range = ba.querySelector('input');
+			var set = function (v) { ba.style.setProperty('--pos', v + '%'); };
+			range.addEventListener('input', function () { ba.classList.remove('hint'); set(range.value); });
+			ba._hint = function () {
+				if (reduce) return;
+				ba.classList.add('hint'); set(30);
+				setTimeout(function () { set(70); }, 900);
+				setTimeout(function () { set(50); setTimeout(function () { ba.classList.remove('hint'); }, 900); }, 1800);
+			};
+		});
 
-	<script src="assets/js/main.js"></script>
+		/* ---- Hero photo 3D tilt (desktop, fine pointer) ---- */
+		var tilt = d.querySelector('[data-tilt]');
+		if (tilt && !reduce && mq('(pointer: fine)')) {
+			var hero = d.querySelector('.hero');
+			hero.addEventListener('mousemove', function (e) {
+				var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+				tilt.style.transform = 'rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg)';
+			});
+			hero.addEventListener('mouseleave', function () { tilt.style.transform = ''; });
+		}
 
+		/* ---- Spotlight glow that follows the pointer on cards ---- */
+		if (!reduce && mq('(pointer: fine)')) {
+			d.querySelectorAll('.spot').forEach(function (el) {
+				el.addEventListener('pointermove', function (e) {
+					var r = el.getBoundingClientRect();
+					el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+					el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+				});
+			});
+		}
 
+		/* ---- Animated counters (real values stay in the HTML) ---- */
+		var counters = d.querySelectorAll('.counter');
+		function runCounter(el) {
+			var target = +el.getAttribute('data-target'), dur = 1800, t0 = null;
+			function step(t) {
+				if (!t0) t0 = t;
+				var k = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
+				el.textContent = Math.round(target * eased);
+				if (k < 1) requestAnimationFrame(step); else el.textContent = target;
+			}
+			requestAnimationFrame(step);
+		}
 
-	<a href="https://wa.me/918149985698" class="whatsapp-float" target="_blank">
+		/* ---- Gallery lightbox ---- */
+		var lb = d.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+		var shots = Array.prototype.slice.call(d.querySelectorAll('.gallery a')), cur = 0, lastFocus = null;
+		function show(i) {
+			cur = (i + shots.length) % shots.length;
+			var a = shots[cur], img = a.querySelector('img');
+			lbImg.src = a.getAttribute('data-full') || a.getAttribute('href');
+			lbImg.alt = img.alt; lbCap.textContent = img.alt;
+		}
+		function openLb(i) {
+			lastFocus = d.activeElement; show(i); lb.hidden = false; body.style.overflow = 'hidden';
+			requestAnimationFrame(function () { lb.classList.add('is-open'); });
+			lb.querySelector('.lb-close').focus();
+		}
+		function closeLb() {
+			lb.classList.remove('is-open'); body.style.overflow = '';
+			setTimeout(function () { lb.hidden = true; lbImg.src = ''; }, 250);
+			if (lastFocus) lastFocus.focus();
+		}
+		shots.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); openLb(i); }); });
+		lb.querySelector('.lb-close').addEventListener('click', closeLb);
+		lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1); });
+		lb.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1); });
+		lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+		d.addEventListener('keydown', function (e) {
+			if (lb.hidden) return;
+			if (e.key === 'Escape') closeLb();
+			else if (e.key === 'ArrowLeft') show(cur - 1);
+			else if (e.key === 'ArrowRight') show(cur + 1);
+		});
 
-		<i class="fab fa-whatsapp"></i>
+		/* ---- Only one video plays at a time ---- */
+		var vids = d.querySelectorAll('.reel video');
+		vids.forEach(function (v) { v.addEventListener('play', function () { vids.forEach(function (o) { if (o !== v) o.pause(); }); }); });
 
-	</a>
+		/* ---- Form: loading state on submit ---- */
+		var form = d.querySelector('#contact-form-section form');
+		if (form) form.addEventListener('submit', function () { form.querySelector('.submit-btn').classList.add('is-loading'); });
 
+		/* ---- Scroll reveal, counters, nav scroll-spy ---- */
+		if ('IntersectionObserver' in w) {
+			var rev = new IntersectionObserver(function (entries) {
+				entries.forEach(function (en) {
+					if (!en.isIntersecting) return;
+					en.target.classList.add('is-visible'); rev.unobserve(en.target);
+					var ba = en.target.querySelector('[data-ba]'); if (ba && ba._hint) setTimeout(ba._hint, 700);
+				});
+			}, { rootMargin: '0px 0px -10% 0px', threshold: .08 });
+			d.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
 
-	<a href="tel:+918149985698" class="call-float">
-		☎
-	</a>
+			if (!reduce) {
+				counters.forEach(function (c) { c.textContent = '0'; });
+				var cio = new IntersectionObserver(function (entries) {
+					entries.forEach(function (en) { if (en.isIntersecting) { runCounter(en.target); cio.unobserve(en.target); } });
+				}, { threshold: .4 });
+				counters.forEach(function (c) { cio.observe(c); });
+			}
+
+			var navLinks = {};
+			d.querySelectorAll('.nav a[href^="#"]').forEach(function (a) { navLinks[a.getAttribute('href').slice(1)] = a; });
+			var spy = new IntersectionObserver(function (entries) {
+				entries.forEach(function (en) {
+					if (!en.isIntersecting) return;
+					d.querySelectorAll('.nav a.is-active').forEach(function (a) { a.classList.remove('is-active'); });
+					var id = en.target.id === 'footer' ? 'contact-form-section' : en.target.id;
+					if (navLinks[id]) navLinks[id].classList.add('is-active');
+				});
+			}, { rootMargin: '-40% 0px -55% 0px' });
+			d.querySelectorAll('main > section[id], body > section[id]').forEach(function (s) { spy.observe(s); });
+		} else {
+			d.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+		}
+	})();
+	</script>
+
 </body>
 
 </html>
